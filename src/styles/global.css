@@ -93,9 +93,10 @@ strong { font-weight: 600; color: var(--ink-primary); }
 .affiliation-logo-item { display: grid; place-items: center; }
 .affiliation-logo-item img { height: 44px; width: auto; max-width: 52px; object-fit: contain; display: block; }
 .affiliation-logo-item img[src$="simate.svg"] { height: 37px; width: 37px; }
-.resource-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: 1.5rem; }
-.resource-button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.4rem; padding: .42rem .86rem; border: 1px solid var(--rule-hairline); border-radius: 4px; font-size: .8125rem; font-weight: 500; }
-.release-note { margin-top: .75rem; color: var(--ink-muted); font-size: .75rem; }
+.resource-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1.5rem; }
+.resource-button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.4rem; padding: .42rem .92rem; border: 1px solid var(--rule-hairline); border-radius: 6px; background: var(--surface-white); color: var(--ink-primary); font-size: .84rem; font-weight: 500; }
+.resource-button.is-soon { color: var(--ink-body); background: var(--surface-soft); }
+.resource-badge { font-size: .68rem; font-weight: 500; color: var(--ink-muted); padding: .12rem .38rem; border-radius: 4px; background: var(--surface-white); border: 1px solid var(--border-card); line-height: 1.2; }
 .cinema { min-width: 0; background: var(--bg-cinema); border-radius: 4px; overflow: hidden; }
 .cinema video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .film-screen { position: relative; max-width: 54rem; margin-inline: auto; border: 1px solid var(--rule-hairline); border-radius: 6px; }

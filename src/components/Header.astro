@@ -9,7 +9,11 @@ interface Props {
 const { projectName, title, authors, affiliations } = Astro.props;
 const authorRows = [authors.slice(0, 5), authors.slice(5)];
 const affiliationRows = [affiliations.slice(0, 4), affiliations.slice(4)];
-const resources = ["Paper", "arXiv", "Code", "Data"];
+const resources = [
+  { label: "Paper", status: "" },
+  { label: "Code", status: "Coming soon" },
+  { label: "Data", status: "Coming soon" },
+];
 ---
 <header class="hero-header shell">
   <p class="hero-kicker mono">{projectName}</p>
@@ -40,7 +44,11 @@ const resources = ["Paper", "arXiv", "Code", "Data"];
     ))}
   </ul>
   <div class="resource-links" aria-label="Project resources">
-    {resources.map(label => <button class="resource-button" type="button" disabled>{label}</button>)}
+    {resources.map(({ label, status }) => (
+      <button class:list={["resource-button", status && "is-soon"]} type="button" disabled>
+        <span>{label}</span>
+        {status && <span class="resource-badge mono">{status}</span>}
+      </button>
+    ))}
   </div>
-  <p class="release-note mono">Paper, code, and dataset links will be released upon publication.</p>
 </header>

@@ -3,7 +3,7 @@ import { withBase } from "../lib/url";
 interface Props {
   projectName: string;
   title: string;
-  authors: { name: string; affiliation: string; equal?: boolean; intern?: boolean; lead?: boolean; corresponding?: boolean }[];
+  authors: { name: string; affiliation: string; equal?: boolean; lead?: boolean; corresponding?: boolean }[];
   affiliations: { symbol: string; text: string; logo: string }[];
 }
 const { projectName, title, authors, affiliations } = Astro.props;
@@ -20,8 +20,8 @@ const resources = [
   <h1>{title}</h1>
   <div class="authors" role="group" aria-label="Authors">
     {authorRows.map(row => <ul class="author-row">
-      {row.map(({ name, affiliation, equal, intern, lead, corresponding }) => (
-        <li>{name}<sup>{affiliation}{equal && <span class="author-mark equal-mark" aria-hidden="true">*</span>}{intern && <span class="author-mark intern-mark" aria-hidden="true">†</span>}{lead && <span class="author-mark lead-mark" aria-hidden="true">§</span>}{corresponding && <span class="author-mark corresponding-mark" title="Corresponding author" aria-label="Corresponding author"><svg viewBox="0 0 16 12" fill="none" aria-hidden="true"><rect x="1" y="1" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4" /><path d="M1.8 2 8 6.8 14.2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>}</sup></li>
+      {row.map(({ name, affiliation, equal, lead, corresponding }) => (
+        <li>{name}<sup>{affiliation}{equal && <span class="author-mark equal-mark" aria-hidden="true">*</span>}{lead && <span class="author-mark lead-mark" aria-hidden="true">†</span>}{corresponding && <span class="author-mark corresponding-mark" title="Corresponding author" aria-label="Corresponding author"><svg viewBox="0 0 16 12" fill="none" aria-hidden="true"><rect x="1" y="1" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4" /><path d="M1.8 2 8 6.8 14.2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>}</sup></li>
       ))}
     </ul>)}
   </div>
@@ -32,8 +32,7 @@ const resources = [
   </div>
   <p class="contribution">
     <span><span class="equal-mark">*</span> Equal contribution.</span>
-    <span><span class="intern-mark">†</span> Work done during an internship at Simate.</span>
-    <span><span class="lead-mark">§</span> Project lead.</span>
+    <span><span class="lead-mark">†</span> Project lead.</span>
     <span><span class="corresponding-mark" aria-hidden="true"><svg viewBox="0 0 16 12" fill="none"><rect x="1" y="1" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4" /><path d="M1.8 2 8 6.8 14.2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span> Corresponding author.</span>
   </p>
   <ul class="affiliation-logos" aria-label="Affiliation logos" role="list">

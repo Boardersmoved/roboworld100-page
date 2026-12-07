@@ -11,14 +11,14 @@ export const affiliations = [
 ];
 
 export const authors = [
-  { name: "Haowen Gong", affiliation: "2", equal: true, intern: true },
-  { name: "Qiming Qiu", affiliation: "3", equal: true, intern: true },
+  { name: "Haowen Gong", affiliation: "1,2", equal: true },
+  { name: "Qiming Qiu", affiliation: "1,3", equal: true },
   { name: "Mazeyu Ji", affiliation: "1", equal: true, lead: true },
-  { name: "Zhongyuan Bao", affiliation: "3" },
-  { name: "Zijian Wu", affiliation: "4", intern: true },
-  { name: "Kaiyan Xiao", affiliation: "5", intern: true },
-  { name: "Zhe Cheng", affiliation: "5", intern: true },
-  { name: "Shengzhe Gan", affiliation: "6", intern: true },
-  { name: "Xinglei Yu", affiliation: "3", intern: true },
-  { name: "Fangneng Zhan", affiliation: "7", corresponding: true },
+  { name: "Zhongyuan Bao", affiliation: "1,3" },
+  { name: "Zijian Wu", affiliation: "1,4" },
+  { name: "Kaiyan Xiao", affiliation: "1,5" },
+  { name: "Zhe Cheng", affiliation: "1,5" },
+  { name: "Shengzhe Gan", affiliation: "1,6" },
+  { name: "Xinglei Yu", affiliation: "1,3" },
+  { name: "Fangneng Zhan", affiliation: "1,7", corresponding: true },
 ];

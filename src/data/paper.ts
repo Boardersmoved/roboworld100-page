@@ -14,7 +14,7 @@ export const authors = [
   { name: "Haowen Gong", affiliation: "1,2", equal: true },
   { name: "Qiming Qiu", affiliation: "1,3", equal: true },
   { name: "Mazeyu Ji", affiliation: "1", equal: true, lead: true },
-  { name: "Zhongyuan Bao", affiliation: "1,3" },
+  { name: "Zhongyuan Bao", affiliation: "3" },
   { name: "Zijian Wu", affiliation: "1,4" },
   { name: "Kaiyan Xiao", affiliation: "1,5" },
   { name: "Zhe Cheng", affiliation: "1,5" },

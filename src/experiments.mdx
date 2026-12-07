@@ -1,0 +1,110 @@
+import ResultsTable from "./components/ResultsTable.astro";
+import PaperFigure from "./components/PaperFigure.astro";
+import TransferChart from "./components/TransferChart.astro";
+import PourLearningCurve from "./components/PourLearningCurve.astro";
+import Tabs from "./components/Tabs.astro";
+import results from "./data/results.json";
+import stability from "./assets/long-horizon.webp";
+import pouringRollouts from "./assets/rl-rollouts.webp";
+
+export const predictionMetrics = [
+  "MAE ↓", "MSE ↓", "PSNR (dB) ↑", "SSIM ↑", "Frame FID ↓", "FVD ↓",
+  "Position (mm) ↓", "Rotation (°) ↓", "Gripper (norm.) ↓", "Progress (0–100) ↑",
+];
+export const groups = [{ label: "Visual Quality", columns: 6 }, { label: "Action Consistency", columns: 3 }, { label: "Task Progress", columns: 1 }];
+export const benchmarkTabs = [
+  { id: "shared-non-ego", label: "Shared Non-Ego" },
+  { id: "results-across-platforms", label: "By Platform & Ego" },
+  { id: "long-horizon-stability", label: "Long-Horizon Stability" },
+  { id: "effect-of-task-relevant-play", label: "Play vs. Task-Centered" },
+  { id: "policy-success-rate-estimation", label: "Policy Success Eval" },
+];
+export const averages = results.rl.at(-1).slice(1);
+
+<section class="section-band experiments-band" aria-labelledby="experiments">
+  <div class="shell">
+    <div class="experiment-intro">
+      <p class="section-kicker mono">04 · EXPERIMENTS</p>
+      <h2 id="experiments">Experiments &amp; Real-Robot Transfer</h2>
+      <p class="lead">Comparing four world models on held-out rollouts, closed-loop policy evaluation, and real-robot RL transfer.</p>
+    </div>
+    <div class="experiment-module">
+      <div class="experiment-intro">
+        <h3>Overall World-Model Prediction</h3>
+        <p><strong>No single metric tells the whole story.</strong> Cosmos Edge edges out Nano on PSNR, SSIM, and gripper error, while Cosmos Nano leads on Frame FID, FVD, pose accuracy, and task progress (with DreamDojo-2B close on FVD and progress).</p>
+      </div>
+      <ResultsTable number={1} title="Overall world-model prediction · Evaluation split" labels={["Model", ...predictionMetrics]} rows={results.overall} groups={groups} />
+      <p class="table-note">Categories are equally weighted; motion excludes Ego and uses an independent IDM subset for Gripper. †GigaWorld evaluates non-Ego only.</p>
+    </div>
+
+    <div class="experiment-module">
+      <div class="experiment-intro">
+        <h3 id="in-model-reinforcement-learning-and-real-robot-transfer">Real-Robot Transfer &amp; In-Model RL</h3>
+
+        With frozen $\pi_{0.5}$, Play + DSRL (SAC latent-noise RL) raised mean real-robot success from {averages[0]} to {averages[2]} (**+36.6 pp**) versus {averages[1]} for Task-centered + DSRL (20 perturbed hardware trials per task and policy).
+
+        *Pour balls* +45 pp (3→12/20) · *Roll a dice* +45 pp (11→20/20) · *Clean tea residue* +20 pp (2→6/20).
+
+      </div>
+      <TransferChart averages={averages} />
+      <div class="transfer-grid">
+        <div class="transfer-data">
+          <ResultsTable number={2} title="Real-robot success after simulator training" labels={["Task", "Base policy", "Task-centered + DSRL", "Play + DSRL"]} rows={results.rl} compareBy="success" />
+          <p class="table-note">Entries count successes in 20 hardware trials; the bottom row averages task success rates.</p>
+        </div>
+        <PourLearningCurve />
+      </div>
+      <div class="transfer-rollouts">
+        <div class="transfer-rollout-copy">
+          <h4>What a successful pour looks like</h4>
+          <p>The source cup tips directly above the blue receiver in the successful trial, but beside it in the failed trial.</p>
+        </div>
+        <PaperFigure number="3b" image={pouringRollouts} alt="Two sequences of four real-robot frames: a successful pour into a blue cup above and a failed attempt with the source cup tipped beside the receiver below" caption="Success and failure sequences from real-robot Pour balls trials." />
+      </div>
+    </div>
+
+    <div class="experiment-module benchmark">
+      <div class="experiment-intro"><h3>Detailed Benchmark Analysis</h3></div>
+      <Tabs label="Detailed benchmark analyses" tabs={benchmarkTabs}>
+        <section class="benchmark-panel" id="shared-non-ego" role="tabpanel" aria-labelledby="shared-non-ego-tab" tabindex="0">
+          <p class="panel-note">All four models share the same non-Ego tasks because GigaWorld lacks Ego support. The Evaluation split weights all ten interaction categories equally.</p>
+          <ResultsTable number={3} title="Shared non-Ego task set · Evaluation split" labels={["Model", ...predictionMetrics]} rows={results.shared.filter(row => row[0] === "Evaluation").map(row => row.slice(1))} groups={groups} />
+        </section>
+        <section class="benchmark-panel" id="results-across-platforms" role="tabpanel" aria-labelledby="results-across-platforms-tab" tabindex="0">
+          <p class="panel-note">Rankings reflect each platform’s task mix, not hardware alone. GigaWorld leads Flexiv in PSNR but trails in position and progress; on Tianji and Astribot, DreamDojo-2B leads on FVD and Edge on PSNR and SSIM.</p>
+          <ResultsTable number={4} title="Results by collection platform on the Evaluation split"
+            labels={["Platform", "Model", "PSNR (dB) ↑", "SSIM (×100) ↑", "FVD ↓", "Position (mm) ↓", "Rotation (°) ↓", "Gripper (×100) ↓", "Progress (0–100) ↑"]}
+            rows={results.platform} rowHeader={1} compareBy="group" filterLabel="Platform" defaultFilter="Tianji" />
+          <p class="table-note">Tasks are equally weighted per platform; Gripper IDM uses an independent subset. Dashes mark unavailable comparisons.</p>
+          <p class="panel-note">Ego reports separate errors for camera pose, left and right wrist pose, and fingertip position.</p>
+          <ResultsTable number={5} title="Ego motion consistency on the Evaluation split" labels={["Model", "Camera pos. (mm) ↓", "Camera rot. (°) ↓", "L wrist pos. (mm) ↓", "L wrist rot. (°) ↓", "L fingertip (mm) ↓", "R wrist pos. (mm) ↓", "R wrist rot. (°) ↓", "R fingertip (mm) ↓"]} rows={results.ego} />
+        </section>
+        <section class="benchmark-panel" id="long-horizon-stability" role="tabpanel" aria-labelledby="long-horizon-stability-tab" tabindex="0">
+          <div class="stability-copy">
+            <h4>How predictions degrade over time</h4>
+
+            Five uninterrupted ~1-minute rollouts per shared non-Ego task are split into equal thirds; early-to-late degradation $D_m$ uses a 95% CI from 10,000 paired trajectory bootstrap resamples. GigaWorld loses the least PSNR but ranks last at every stage and leads late-stage progress despite the largest position error.
+
+          </div>
+          <PaperFigure class="stability-figure" number={4} image={stability} alt="Early, middle, and late visual, motion, and progress metrics for the four models" caption="Error bars show 95% trajectory-bootstrap intervals. The lower strips show early-to-late changes." />
+          <ResultsTable number={6} title="Long rollout stability on shared non-Ego tasks"
+            labels={["Metric", "Model", "Early", "Middle", "Late", "Degradation [95% CI]"]}
+            rows={results.stability} rowHeader={1} compareBy="group" filterLabel="Metric" defaultFilter="Position (mm)" />
+          <p class="table-note">Positive degradation means worse performance; pixels use [0, 1] and gripper error uses the IDM training range.</p>
+        </section>
+        <section class="benchmark-panel" id="effect-of-task-relevant-play" role="tabpanel" aria-labelledby="effect-of-task-relevant-play-tab" tabindex="0">
+          <p class="panel-note">Both conditions use the same pretrained Cosmos Edge weights, 100 train / 20 eval trajectories per task, and five epochs with length-matched crops. Play improves every metric: FVD 30.99 → 16.01, position error 15.53 → 12.24 mm, and progress 85.35 → 89.71.</p>
+          <ResultsTable number={7} title="Matched-budget training for Cosmos Edge" labels={["Metric", "Task-centered", "RoboWorld100 Play"]} rows={results.play} compareBy="metric" />
+        </section>
+        <section class="benchmark-panel" id="policy-success-rate-estimation" role="tabpanel" aria-labelledby="policy-success-rate-estimation-tab" tabindex="0">
+          <div class="panel-note">
+
+            Fixed $\pi_{0.5}$ policies (80 demos per task) run closed-loop for ten trials per task in each simulator and on Tianji. Play cuts mean absolute success-rate error (40 pp → 15 pp) and matches hardware on *Wipe* (0 pp).
+
+          </div>
+          <ResultsTable number={8} title="Fixed-policy success-rate estimation" labels={["Task", "Real robot", "Task-centered", "RoboWorld100", "Task-centered gap (pp) ↓", "RoboWorld100 gap (pp) ↓"]} rows={results.policy} />
+        </section>
+      </Tabs>
+    </div>
+  </div>
+</section>

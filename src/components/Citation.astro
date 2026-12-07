@@ -1,0 +1,42 @@
+---
+interface Props { authors: string[]; title: string; }
+const { authors, title } = Astro.props;
+const bibtex = `@misc{roboworld100,
+  title  = {${title}},
+  author = {${authors.join(" and\n            ")}}
+}`;
+---
+<section class="shell citation-layout" aria-labelledby="citation" data-citation>
+    <div class="citation-copy">
+      <h2 id="citation">Citation</h2>
+      <p>Use this BibTeX entry to cite RoboWorld100.</p>
+      <button class="citation-button mono" type="button" hidden>Copy BibTeX</button>
+      <span class="sr-only" role="status"></span>
+    </div>
+    <pre class="citation-card" tabindex="0" aria-label="RoboWorld100 BibTeX"><code>{bibtex}</code></pre>
+</section>
+<script>
+  const card = document.querySelector("[data-citation]")!;
+  const copy = card.querySelector("button")!;
+  const code = card.querySelector("code")!;
+  const status = card.querySelector("[role=status]")!;
+  let reset: number;
+  copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      copy.textContent = "Copied";
+      status.textContent = "BibTeX copied to clipboard.";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      copy.textContent = "Text selected";
+      status.textContent = "BibTeX selected. Use your keyboard’s copy shortcut.";
+    }
+    window.clearTimeout(reset);
+    reset = window.setTimeout(() => { copy.textContent = "Copy BibTeX"; status.textContent = ""; }, 2500);
+  });
+</script>

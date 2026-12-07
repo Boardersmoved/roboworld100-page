@@ -1,0 +1,64 @@
+---
+import SiteNav from "../components/SiteNav.astro";
+import ImageLightbox from "../components/ImageLightbox.astro";
+import Citation from "../components/Citation.astro";
+import "../styles/global.css";
+import "katex/dist/katex-swap.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  favicon: string;
+  thumbnail?: string;
+  theme?: "device" | "light" | "dark";
+  citation?: { authors: string[]; title: string };
+}
+
+const {
+  title,
+  description,
+  favicon,
+  thumbnail,
+  theme = "device",
+  citation,
+} = Astro.props;
+
+const baseUrl = import.meta.env.BASE_URL;
+const prefix = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
+---
+
+<!doctype html>
+<html lang="en" data-theme={theme}>
+  <head>
+    <meta charset="UTF-8" />
+    {description && <meta name="description" content={description} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="icon" type="image/svg+xml" href={prefix + favicon} />
+
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content="website" />
+    {thumbnail && <meta property="og:image" content={prefix + thumbnail} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" />
+
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header"><SiteNav /></header>
+    <main id="main-content">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      {citation && <Citation {...citation} />}
+      <SiteNav footer />
+    </footer>
+    <ImageLightbox />
+  </body>
+</html>

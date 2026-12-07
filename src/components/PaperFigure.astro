@@ -1,0 +1,22 @@
+---
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  caption: string;
+  number: number | string;
+  class?: string;
+  full?: { image: ImageMetadata; label: string; description: string };
+}
+const { image, alt, caption, number, class: className, full } = Astro.props;
+---
+<figure class:list={["paper-figure", className]}>
+  <a href={image.src} data-lightbox aria-label={`Enlarge figure: ${alt}`}>
+    <img src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" decoding="async" />
+  </a>
+  <figcaption>
+    <span class="figure-caption-text"><strong>Figure {number}.</strong> {caption}</span>
+    {full ?
+      <a class="figure-zoom" href={full.image.src} data-lightbox={full.description}>{full.label} ↗</a> :
+      <a class="figure-zoom" href={image.src} data-lightbox aria-label={`Enlarge figure: ${alt}`}>Enlarge ↗</a>}
+  </figcaption>
+</figure>

@@ -1,0 +1,38 @@
+---
+import { renderToString } from "katex";
+
+const stages = [
+  ["INPUT", "Held-out Observations + Recorded Actions"],
+  ["GENERATION", "Action-Conditioned World Model"],
+  ["MATCHED PAIR", "Predicted Rollout vs. Recorded Reference"],
+];
+const progressScore = renderToString(String.raw`S_{\mathrm{prog}} \in [0,100]`);
+const branches = [
+  { title: "Visual Fidelity", color: "#357186", method: "Pixel, structure, and features", metrics: ["MAE", "MSE", "PSNR", "SSIM", "Frame FID", "FVD"] },
+  { title: "Action Consistency", color: "#28786E", method: "Frozen inverse dynamics model", metrics: ["Position (mm)", "Rotation (°)", "Gripper (norm.)"] },
+  { title: "Task-Progress Consistency", color: "#AA5532", method: "Frozen Robometer-4B", metrics: ["Progress similarity (0–100)"] },
+];
+---
+<section class="evaluation-architecture" id="framework" aria-labelledby="architecture-title">
+  <h3 id="architecture-title">Evaluation Pipeline Architecture</h3>
+  <ol class="architecture-flow">
+    {stages.map(([label, title], index) => <li>
+      <span class="mono">{label}</span><strong>{title}</strong>
+      {index < stages.length - 1 && <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>}
+    </li>)}
+  </ol>
+  <svg class="architecture-lines" viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true" fill="none">
+    <path d="M500 0V22H100V44 M300 22V44 M500 22V44" vector-effect="non-scaling-stroke" />
+  </svg>
+  <ol class="protocol-grid">
+    {branches.map(({ title, color, method, metrics }, index) => <li style={{ "--branch-color": color }}>
+      <span class="protocol-index mono">0{index + 1}</span>
+      <h4>{title}</h4>
+      <p class="protocol-method mono">{method}</p>
+      {index === 0 && <p>Compare pixel reconstruction (MAE, MSE, PSNR), structure (SSIM), and task-level frame and clip feature distributions (Frame FID, FVD).</p>}
+      {index === 1 && <p>A frozen per-platform IDM uses video alone to measure 3D position error (mm), SO(3) rotation error (°), and normalized gripper error.</p>}
+      {index === 2 && <p>Causal Robometer-4B scores progress every 2 s; trapezoidal integration of discrepancies without time warping gives <span set:html={progressScore} />.</p>}
+      <ul class="protocol-metrics mono" aria-label={`${title} metrics`}>{metrics.map(metric => <li>{metric}</li>)}</ul>
+    </li>)}
+  </ol>
+</section>

@@ -1,0 +1,36 @@
+---
+import { Icon } from "astro-icon/components";
+---
+<div class="carousel-wrapper">
+  <div class="gallery-header">
+    <h3>Task examples</h3>
+    <div class="gallery-controls">
+      <button type="button" data-step="-1" aria-label="Previous task example" disabled><Icon name="ri:arrow-left-line" /></button>
+      <button type="button" data-step="1" aria-label="Next task example"><Icon name="ri:arrow-right-line" /></button>
+    </div>
+  </div>
+  <div class="carousel" tabindex="0" role="region" aria-label="Task example videos"><slot /></div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".carousel-wrapper").forEach((wrapper) => {
+    const track = wrapper.querySelector<HTMLElement>(".carousel")!;
+    const slides = Array.from(track.querySelectorAll<HTMLElement>(".slide-viewport"));
+    const buttons = wrapper.querySelectorAll<HTMLButtonElement>("[data-step]");
+
+    function updateControls() {
+      buttons[0].disabled = track.scrollLeft <= 2;
+      buttons[1].disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    }
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      const direction = Number(button.dataset.step);
+      const position = track.getBoundingClientRect().left;
+      const ordered = direction > 0 ? slides : [...slides].reverse();
+      const next = ordered.find((slide) => direction * (slide.getBoundingClientRect().left - position) > 3);
+      if (next) track.scrollBy({ left: next.getBoundingClientRect().left - position, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    }));
+    track.addEventListener("scroll", updateControls, { passive: true });
+    new ResizeObserver(updateControls).observe(track);
+    updateControls();
+  });
+</script>

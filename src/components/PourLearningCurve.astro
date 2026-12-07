@@ -1,0 +1,63 @@
+---
+const steps = ["0 (Base)", "100k", "200k", "300k", "400k"];
+const series = [
+  { label: "Real world", color: "#216C64", values: [15, 35, 45, 50, 60], offset: 19 },
+  { label: "World model", color: "#AD552F", values: [45, 60, 60, 75, 65], offset: -12 },
+];
+const plotX = (index: number) => 50 + index * 77;
+const plotY = (value: number) => 185 - value * 1.58;
+---
+<figure class="learning-curve" data-learning-curve>
+  <figcaption><span class="section-kicker mono">Tianji · Pour balls</span><h4>Success through simulator training</h4></figcaption>
+  <ul class="learning-legend" aria-label="Series">
+    {series.map(({ color, label }) => <li><span style={{ background: color }} aria-hidden="true"></span>{label}</li>)}
+  </ul>
+  <svg viewBox="0 0 388 230" role="group" aria-label="Pour balls success by simulated control steps">
+    <text x="8" y="14">Success (%)</text>
+    {[0, 25, 50, 75, 100].map(value => <g aria-hidden="true">
+      <line x1="50" x2="358" y1={plotY(value)} y2={plotY(value)} class="learning-grid" />
+      <text x="40" y={plotY(value)} dominant-baseline="central" text-anchor="end">{value}</text>
+    </g>)}
+    {steps.map((step, index) => <text x={plotX(index)} y="204" text-anchor="middle" aria-hidden="true">{step}</text>)}
+    <text x="204" y="226" text-anchor="middle" aria-hidden="true">Simulated control steps</text>
+    {series.map(({ color, values, offset }) => <g style={{ color }} aria-hidden="true">
+      <polyline fill="none" stroke="currentColor" stroke-width="2.4" points={values.map((value, index) => `${plotX(index)},${plotY(value)}`).join(" ")} />
+      {values.map((value, index) => <g><circle cx={plotX(index)} cy={plotY(value)} r="4" fill="currentColor" /><text class="learning-value" x={plotX(index)} y={plotY(value) + offset} text-anchor="middle">{value}%</text></g>)}
+    </g>)}
+    {steps.map((step, index) => {
+      const description = `${step} · Real world ${series[0].values[index]}% · World model ${series[1].values[index]}%`;
+      return <g class="learning-step" data-step={description} role="button" tabindex="0" aria-label={description} aria-pressed="false">
+        <rect x={plotX(index) - 25} y="24" width="50" height="161" rx="3" />
+        <line x1={plotX(index)} x2={plotX(index)} y1="24" y2="185" />
+      </g>;
+    })}
+  </svg>
+  <p class="learning-readout mono" data-curve-readout>Hover or select a step to compare.</p>
+</figure>
+
+<script>
+  for (const chart of document.querySelectorAll<HTMLElement>("[data-learning-curve]")) {
+    const steps = [...chart.querySelectorAll<SVGGElement>("[data-step]")];
+    const readout = chart.querySelector<HTMLElement>("[data-curve-readout]")!;
+    const hint = readout.textContent;
+    let selected: SVGGElement | undefined;
+    const show = (step = selected) => { readout.textContent = step?.dataset.step ?? hint; };
+    for (const step of steps) {
+      function toggle() {
+        selected = step === selected ? undefined : step;
+        steps.forEach(item => item.setAttribute("aria-pressed", String(item === selected)));
+        show();
+      }
+      step.addEventListener("pointerenter", () => show(step));
+      step.addEventListener("pointerleave", () => show());
+      step.addEventListener("focus", () => show(step));
+      step.addEventListener("blur", () => show());
+      step.addEventListener("click", toggle);
+      step.addEventListener("keydown", event => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        toggle();
+      });
+    }
+  }
+</script>

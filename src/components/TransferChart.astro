@@ -1,0 +1,20 @@
+---
+interface Props { averages: string[]; }
+const { averages } = Astro.props;
+const labels = ["Base policy", "Task-centered + DSRL", "RoboWorld100 Play + DSRL"];
+const delta = (parseFloat(averages[2]) - parseFloat(averages[0])).toFixed(1);
+---
+<figure class="transfer-chart">
+  <figcaption class="transfer-label mono">Mean real-robot success rate</figcaption>
+  <dl>
+    {labels.map((label, index) => (
+      <div class="chart-row">
+        <dt>{label}</dt>
+        <dd>
+          <div class="transfer-value"><strong>{averages[index]}</strong>{index === 2 && <span class="transfer-delta mono">+{delta} pp <span class="sr-only">over base policy</span></span>}</div>
+          <span class="chart-track" aria-hidden="true"><i style={{ width: averages[index] }}></i></span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</figure>

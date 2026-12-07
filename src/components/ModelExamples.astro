@@ -1,0 +1,89 @@
+---
+import Tabs from "./Tabs.astro";
+import { withBase } from "../lib/url";
+import gripper from "../data/rollout-086.json";
+import tea from "../data/tea-rollout.json";
+import "../styles/rollout-stage.css";
+
+const models = [
+  { key: "reference", file: "gt", label: "Reference" },
+  { key: "nano", file: "nano", label: "Cosmos Nano" },
+  { key: "edge", file: "edge", label: "Cosmos Edge" },
+  { key: "giga", file: "giga", label: "GigaWorld" },
+  { key: "dreamdojo", file: "dreamdojo", label: "DreamDojo-2B" },
+] as const;
+
+function progressConsistency(time: number[], reference: number[], prediction: number[]) {
+  const errors = reference.map((value, index) => Math.abs(value - prediction[index]));
+  let area = 0;
+  for (let index = 1; index < time.length; index += 1) {
+    area += 0.5 * (errors[index - 1] + errors[index]) * (time[index] - time[index - 1]);
+  }
+  return 100 * (1 - area / (time[time.length - 1] - time[0]));
+}
+
+const cases = [
+  { task: "086", platform: "Gripper", title: "Sweeping balls into a dustpan", duration: 20, fps: 15, progress: gripper,
+    watch: "Watch how the balls move into the dustpan when the tool makes contact." },
+  { task: "011", platform: "Flexiv", title: "Pouring tea leaves & placing lid", duration: 58.8, fps: 30, progress: tea,
+    watch: "Follow the tea leaves during the pour, then compare when and how the lid seats." },
+];
+const tabs = cases.map(({ task, platform, title, duration }) => ({ id: `case-${task}`, label: `Case ${task} · ${platform}`, title: `${title} (${Math.round(duration)}s)` }));
+---
+<section class="rollout-stage" aria-labelledby="predictions-title" data-rollout-examples>
+  <div class="rollout-stage-intro">
+    <p class="section-kicker mono">MODEL COMPARISON · 2 CASES</p>
+    <h3 id="predictions-title">Synchronized Model Predictions</h3>
+    <p>Scrub the shared timeline to compare four uninterrupted model rollouts from the same starting observations and recorded actions.</p>
+  </div>
+  <Tabs label="Model prediction cases" tabs={tabs} variant="segmented">
+    <div class="rollout-transport mono" data-transport role="group" aria-label="Shared playback controls" hidden>
+      <button class="transport-play" type="button" data-play>Play</button>
+      <label class="transport-timeline"><span class="sr-only">Seek all model videos</span><input type="range" min="0" max="20" value="0" step="any" data-seek aria-controls="rollout-videos-086" /></label>
+      <span class="transport-time" data-time>00:00 / 00:20</span>
+      <label><span class="sr-only">Playback speed</span><select data-rate><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+      <button type="button" data-restart>Restart</button>
+      <p class="transport-status" data-playback-status role="status" hidden></p>
+    </div>
+    {cases.map(({ task, platform, duration, fps, progress, watch }) => {
+      const clips = models.map(model => ({ ...model, score: model.key === "reference" ? null : progressConsistency(progress.time, progress.reference, progress[model.key]) }));
+      const bestScore = Math.max(...clips.flatMap(({ score }) => score === null ? [] : [score]));
+      return <section class="case-panel" id={`case-${task}`} role="tabpanel" aria-labelledby={`case-${task}-tab`} tabindex="0" data-rollout data-duration={duration} data-fps={fps}>
+        <div class="rollout-grid" id={`rollout-videos-${task}`} data-videos>
+          {clips.map(({ key, file, label, score }) => <>
+            <figure class="rollout-clip">
+              <figcaption class="clip-label mono" id={`${task}-${file}-label`}>
+                <span class="clip-title">{label}</span>
+                <span class:list={["clip-score", { "is-best": score === bestScore }]}>{score === null ? "Ground truth" : `Progress ${score.toFixed(1)}`}</span>
+              </figcaption>
+              <div class="rollout-frame">
+                <video src={withBase(`media/eval/${task}-${file}.mp4`)} poster={withBase(`media/eval/${task}-${file}.jpg`)} muted playsinline preload="none" width="640" height="256" aria-labelledby={`${task}-${file}-label`} data-reference={key === "reference" ? "true" : undefined}></video>
+              </div>
+            </figure>
+            {key === "reference" && <aside class="case-guide" aria-label={`Case ${task} overview`}>
+              <p class="mono case-guide-kicker">CASE {task} · OVERVIEW</p>
+              <h4>What to Watch</h4>
+              <p>{watch}</p>
+              <dl class="case-meta mono">
+                <div><dt>Platform</dt><dd>{platform}</dd></div>
+                <div><dt>Duration</dt><dd>{Math.round(duration)}s</dd></div>
+                <div><dt>Cameras</dt><dd>Two matched views</dd></div>
+                <div><dt>Current time</dt><dd data-case-time>00:00.00</dd></div>
+              </dl>
+            </aside>}
+          </>)}
+        </div>
+        <div data-transport-anchor></div>
+        <footer class="case-footer">
+          <p>Robometer progress agreement (0–100 ↑)</p>
+          <a class="text-link case-task-link" href={withBase(`tasks/#task-${task}`)}>Inspect task {task} ↗</a>
+        </footer>
+      </section>;
+    })}
+  </Tabs>
+</section>
+
+<script>
+  import { mountRolloutPlayer } from "../lib/rollout-player";
+  document.querySelectorAll<HTMLElement>("[data-rollout-examples]").forEach(mountRolloutPlayer);
+</script>

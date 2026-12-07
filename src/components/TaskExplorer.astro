@@ -1,0 +1,78 @@
+---
+import { Icon } from "astro-icon/components";
+import TaskCard from "./TaskCard.astro";
+import tasks from "../data/tasks.json";
+import { categories, platforms } from "../data/task-taxonomy";
+import { withBase } from "../lib/url";
+
+interface Props { catalog?: boolean }
+const { catalog = false } = Astro.props;
+const id = catalog ? "catalog-explorer" : "dataset-explorer";
+const featured = ["031", "011", "038", "086", "001", "026", ...tasks.featured];
+const ordered = [...tasks.entries];
+if (!catalog) ordered.sort((left, right) => (featured.indexOf(left.id) + 1 || 100) - (featured.indexOf(right.id) + 1 || 100));
+const categoryData = categories.map(category => ({ ...category, tasks: tasks.entries.filter(task => task.category === category.name) }));
+---
+<div class="task-explorer" data-task-explorer={catalog ? "catalog" : "home"}>
+  <div class="explorer-controls" data-explorer-controls hidden>
+    <div class="explorer-control-title mono"><span>01</span> Interaction category</div>
+    <div class="explorer-tabs" role="tablist" aria-label="Interaction category">
+      {[{ key: "", name: "", label: "All", tasks: tasks.entries }, ...categoryData].map(({ key, name, label, tasks: entries }, index) =>
+        <button type="button" role="tab" id={`${id}-tab-${key || "all"}`} aria-controls={`${id}-panel`} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1} data-category-key={key} data-alias={name} data-label={label}>
+          {label}<span class="filter-count mono">{entries.length}</span>
+        </button>
+      )}
+    </div>
+  </div>
+  <div class="explorer-panel" id={`${id}-panel`}>
+    <div class="explorer-platforms" data-explorer-platforms hidden>
+      <div class="explorer-control-title mono"><span>02</span> Collection platform</div>
+      <div class="explorer-pills" role="group" aria-label="Collection platform">
+        {[{ key: "", name: "All Platforms", count: tasks.entries.length }, ...platforms].map(({ key, name, count }, index) => <button type="button" data-platform-key={key} data-label={name} aria-pressed={index === 0}>{name}<span class="filter-count mono">{count}</span></button>)}
+      </div>
+    </div>
+    <div class="explorer-results-bar" data-explorer-bar hidden>
+      {catalog && <form class="explorer-search" role="search" aria-label="Search catalog">
+        <label class="explorer-query"><Icon name="ri:search-line" aria-hidden="true" /><span class="sr-only">Search tasks</span><input type="search" name="query" placeholder="Search tasks or IDs" autocomplete="off" /></label>
+      </form>}
+      <output class="explorer-summary mono" data-explorer-summary role="status" aria-live="polite"></output>
+    </div>
+    {catalog && <section class="category-overview" data-category-overview aria-labelledby="catalog-overview-title" hidden>
+      <div class="category-overview-head"><h2 id="catalog-overview-title">Browse by interaction</h2><button class="text-link mono" type="button" data-show-flat>Browse all {tasks.entries.length} settings →</button></div>
+      <div class="category-index-grid">
+        {categoryData.map(({ key, code, label, tasks: entries }) => {
+          const preview = entries.find(task => task.clip) ?? entries[0];
+          const platformCount = new Set(entries.map(task => task.platform)).size;
+          return <a href={withBase(`tasks/?category=${key}`)} class="category-index-card" data-category-jump={key}>
+            <img src={withBase((preview.clip?.poster ?? preview.stills?.[0]?.src)!)} width="480" height="270" alt="" loading="lazy" decoding="async" />
+            <span class="category-index-copy"><span class="mono category-index-code">{code}</span><strong>{label}</strong><span class="mono category-index-meta">{entries.length} settings · {platformCount} {platformCount === 1 ? "platform" : "platforms"}</span></span>
+            <span class="category-index-arrow" aria-hidden="true">↗</span>
+          </a>;
+        })}
+      </div>
+    </section>}
+    <p class="empty-state" data-explorer-empty hidden>No matching settings. Try a different search, platform, or media type.</p>
+    <div class="task-grid" data-task-grid>
+      {ordered.map((task, index) => <TaskCard task={task} catalog={catalog} hidden={!catalog && index >= 6} />)}
+    </div>
+    <div class="explorer-footer" data-explorer-footer>
+      {catalog ? <button class="explorer-more" type="button" data-more-tasks hidden></button> : <a class="explorer-more" href={withBase("tasks/")} data-more-tasks>Show all {tasks.entries.length} matching tasks <span aria-hidden="true">↗</span></a>}
+    </div>
+  </div>
+  {catalog && <dialog class="task-dialog" data-task-dialog aria-labelledby="task-dialog-title">
+    <div class="task-dialog-bar mono">
+      <span class="dialog-position" role="status"></span>
+      <div class="task-dialog-nav" aria-label="Browse settings">
+        <button class="text-link" type="button" data-prev>← Prev</button>
+        <button class="text-link" type="button" data-next>Next →</button>
+      </div>
+      <button class="text-link" type="button" data-close aria-label="Close task details" autofocus>Close ×</button>
+    </div>
+    <div class="task-dialog-body"></div>
+  </dialog>}
+</div>
+
+<script>
+  import { mountTaskExplorer } from "../lib/task-explorer";
+  document.querySelectorAll<HTMLElement>("[data-task-explorer]").forEach(mountTaskExplorer);
+</script>

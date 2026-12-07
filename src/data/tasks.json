@@ -1,0 +1,1338 @@
+{
+  "categories": [
+    "Basic manipulation",
+    "Dynamic interaction",
+    "Articulated objects",
+    "High-precision tasks",
+    "Deformable objects",
+    "Tool use",
+    "Memory & occlusion",
+    "Large workspace",
+    "Long-horizon tasks",
+    "Physics-driven interaction"
+  ],
+  "featured": [
+    "031",
+    "011",
+    "001",
+    "029",
+    "044",
+    "091",
+    "078",
+    "062",
+    "002",
+    "023",
+    "086",
+    "038"
+  ],
+  "entries": [
+    {
+      "id": "001",
+      "description": "Pour the particles from the red cup to the blue cup.",
+      "category": "Dynamic interaction",
+      "platform": "Tianji",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/001.mp4",
+        "poster": "/media/task/001.webp",
+        "label": "Left wrist"
+      }
+    },
+    {
+      "id": "002",
+      "description": "Sweep the tea leaves from the table into the dustpan with the small broom.",
+      "category": "Tool use",
+      "platform": "Tianji",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/002.mp4",
+        "poster": "/media/task/002.webp",
+        "label": "Left eye"
+      }
+    },
+    {
+      "id": "003",
+      "description": "Pour the small beads from the cup into the funnel.",
+      "category": "Dynamic interaction",
+      "platform": "Tianji",
+      "environment": "real",
+      "stills": [
+        {
+          "src": "/media/task/003_000055.webp",
+          "label": "Beads in cup",
+          "seconds": 5.5
+        },
+        {
+          "src": "/media/task/003_000138.webp",
+          "label": "Pour into funnel",
+          "seconds": 13.8
+        },
+        {
+          "src": "/media/task/003_000193.webp",
+          "label": "Cup emptied",
+          "seconds": 19.3
+        }
+      ],
+      "clip": {
+        "src": "/media/task/003.mp4",
+        "poster": "/media/task/003.webp",
+        "label": "Left eye"
+      }
+    },
+    {
+      "id": "004",
+      "description": "Straighten the rope on the table.",
+      "category": "Deformable objects",
+      "platform": "Tianji",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/004.mp4",
+        "poster": "/media/task/004.webp",
+        "label": "Left eye"
+      }
+    },
+    {
+      "id": "005",
+      "description": "Remove the clip from the documents.",
+      "category": "Articulated objects",
+      "platform": "Tianji",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/005.mp4",
+        "poster": "/media/task/005.webp",
+        "label": "Left eye"
+      }
+    },
+    {
+      "id": "006",
+      "description": "Wipe the board clean with the eraser.",
+      "category": "Tool use",
+      "platform": "Tianji",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/006.mp4",
+        "poster": "/media/task/006.webp",
+        "label": "Left eye"
+      }
+    },
+    {
+      "id": "007",
+      "description": "Pull out one tissue.",
+      "category": "Deformable objects",
+      "platform": "Tianji",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/007.mp4",
+        "poster": "/media/task/007.webp",
+        "label": "Left eye"
+      }
+    },
+    {
+      "id": "008",
+      "description": "Push the sponge into the paper cup.",
+      "category": "Deformable objects",
+      "platform": "Tianji",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/008.mp4",
+        "poster": "/media/task/008.webp",
+        "label": "Left eye"
+      }
+    },
+    {
+      "id": "009",
+      "description": "Turn the die so that the side with three dots faces up.",
+      "category": "Basic manipulation",
+      "platform": "Tianji",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/009.mp4",
+        "poster": "/media/task/009.webp",
+        "label": "Left eye"
+      }
+    },
+    {
+      "id": "010",
+      "description": "Draw a line connecting the two circles on the whiteboard with the marker.",
+      "category": "High-precision tasks",
+      "platform": "Tianji",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/010.mp4",
+        "poster": "/media/task/010.webp",
+        "label": "Left eye"
+      }
+    },
+    {
+      "id": "011",
+      "description": "Pour the tea leaves from the paper cup into the teapot, then put the lid on.",
+      "category": "Long-horizon tasks",
+      "platform": "Flexiv",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/011.mp4",
+        "poster": "/media/task/011.webp",
+        "label": "Left wrist"
+      }
+    },
+    {
+      "id": "012",
+      "description": "Flip over the UNO card in the middle.",
+      "category": "Basic manipulation",
+      "platform": "Flexiv",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/012.mp4",
+        "poster": "/media/task/012.webp",
+        "label": "Left gripper camera"
+      }
+    },
+    {
+      "id": "013",
+      "description": "Collect the scattered paper clips from the table with the magnet.",
+      "category": "Tool use",
+      "platform": "Flexiv",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/013.mp4",
+        "poster": "/media/task/013.webp",
+        "label": "Left gripper camera"
+      }
+    },
+    {
+      "id": "014",
+      "description": "Plug the Ethernet cable into the docking station.",
+      "category": "High-precision tasks",
+      "platform": "Flexiv",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/014.mp4",
+        "poster": "/media/task/014.webp",
+        "label": "Left wrist"
+      }
+    },
+    {
+      "id": "015",
+      "description": "Stack the blocks on the table.",
+      "category": "High-precision tasks",
+      "platform": "Flexiv",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/015.mp4",
+        "poster": "/media/task/015.webp",
+        "label": "Left wrist"
+      }
+    },
+    {
+      "id": "016",
+      "description": "Place both Tower of Hanoi disks onto the center peg.",
+      "category": "High-precision tasks",
+      "platform": "Flexiv",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/016.mp4",
+        "poster": "/media/task/016.webp",
+        "label": "Left wrist"
+      }
+    },
+    {
+      "id": "017",
+      "description": "Arrange the three cylinders from smallest to largest, from left to right.",
+      "category": "High-precision tasks",
+      "platform": "Flexiv",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/017.mp4",
+        "poster": "/media/task/017.webp",
+        "label": "Left gripper camera"
+      }
+    },
+    {
+      "id": "018",
+      "description": "Insert the coin into the coin bank.",
+      "category": "High-precision tasks",
+      "platform": "Flexiv",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/018.mp4",
+        "poster": "/media/task/018.webp",
+        "label": "Left gripper camera"
+      }
+    },
+    {
+      "id": "019",
+      "description": "Place the egg in a slot in the egg tray.",
+      "category": "High-precision tasks",
+      "platform": "Flexiv",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/019.mp4",
+        "poster": "/media/task/019.webp",
+        "label": "Left gripper camera"
+      }
+    },
+    {
+      "id": "020",
+      "description": "Insert the straw into the milk tea cup.",
+      "category": "High-precision tasks",
+      "platform": "Flexiv",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/020.mp4",
+        "poster": "/media/task/020.webp",
+        "label": "Left gripper camera"
+      }
+    },
+    {
+      "id": "021",
+      "description": "Press the stamp onto the ink pad, then stamp the white paper once.",
+      "category": "Tool use",
+      "platform": "Flexiv",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/021.mp4",
+        "poster": "/media/task/021.webp",
+        "label": "Left gripper camera"
+      }
+    },
+    {
+      "id": "022",
+      "description": "Pick out the green toy from the pile.",
+      "category": "Basic manipulation",
+      "platform": "Astribot",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/022.mp4",
+        "poster": "/media/task/022.webp",
+        "label": "Left head camera"
+      }
+    },
+    {
+      "id": "023",
+      "description": "Place the paper cup on the plate.",
+      "category": "Basic manipulation",
+      "platform": "Astribot",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/023.mp4",
+        "poster": "/media/task/023.webp",
+        "label": "Left head camera"
+      }
+    },
+    {
+      "id": "024",
+      "description": "Cover the small ball on the table with the paper cup.",
+      "category": "Basic manipulation",
+      "platform": "Astribot",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/024.mp4",
+        "poster": "/media/task/024.webp",
+        "label": "Left head camera"
+      }
+    },
+    {
+      "id": "025",
+      "description": "Pass the chopstick through the ring on the table.",
+      "category": "High-precision tasks",
+      "platform": "Astribot",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/025.mp4",
+        "poster": "/media/task/025.webp",
+        "label": "Left head camera"
+      }
+    },
+    {
+      "id": "026",
+      "description": "Unfold the folded towel on the table.",
+      "category": "Deformable objects",
+      "platform": "Astribot",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/026.mp4",
+        "poster": "/media/task/026.webp",
+        "label": "Left head camera"
+      }
+    },
+    {
+      "id": "027",
+      "description": "Place two blocks side by side, then lay the third across them to form a bridge.",
+      "category": "High-precision tasks",
+      "platform": "Astribot",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/027.mp4",
+        "poster": "/media/task/027.webp",
+        "label": "Left head camera"
+      }
+    },
+    {
+      "id": "028",
+      "description": "Use the cardboard to gather the paper clips on the table into a pile.",
+      "category": "Tool use",
+      "platform": "Astribot",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/028.mp4",
+        "poster": "/media/task/028.webp",
+        "label": "Left head camera"
+      }
+    },
+    {
+      "id": "029",
+      "description": "Push the plush toy into the paper cup.",
+      "category": "Deformable objects",
+      "platform": "Astribot",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/029.mp4",
+        "poster": "/media/task/029.webp",
+        "label": "Left head camera"
+      }
+    },
+    {
+      "id": "030",
+      "description": "Join the two blocks together.",
+      "category": "High-precision tasks",
+      "platform": "Astribot",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/030.mp4",
+        "poster": "/media/task/030.webp",
+        "label": "Left head camera"
+      }
+    },
+    {
+      "id": "031",
+      "description": "Place the phone on the phone stand.",
+      "category": "Basic manipulation",
+      "platform": "ALOHA",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/031.mp4",
+        "poster": "/media/task/031.webp",
+        "label": "Front camera"
+      }
+    },
+    {
+      "id": "032",
+      "description": "Secure the documents with the clipboard clip.",
+      "category": "Articulated objects",
+      "platform": "ALOHA",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/032.mp4",
+        "poster": "/media/task/032.webp",
+        "label": "Front camera"
+      }
+    },
+    {
+      "id": "033",
+      "description": "Pick up the trash from the table and place it in the dustpan.",
+      "category": "Basic manipulation",
+      "platform": "ALOHA",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/033.mp4",
+        "poster": "/media/task/033.webp",
+        "label": "Front camera"
+      }
+    },
+    {
+      "id": "034",
+      "description": "Flip the paper cup over.",
+      "category": "Basic manipulation",
+      "platform": "ALOHA",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/034.mp4",
+        "poster": "/media/task/034.webp",
+        "label": "Front camera"
+      }
+    },
+    {
+      "id": "035",
+      "description": "Wrap the rope around the post on the table.",
+      "category": "Deformable objects",
+      "platform": "ALOHA",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/035.mp4",
+        "poster": "/media/task/035.webp",
+        "label": "Front camera"
+      }
+    },
+    {
+      "id": "036",
+      "description": "Cover the toys on the table with the towel.",
+      "category": "Deformable objects",
+      "platform": "ALOHA",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/036.mp4",
+        "poster": "/media/task/036.webp",
+        "label": "Front camera"
+      }
+    },
+    {
+      "id": "037",
+      "description": "Use the spoon to transfer the small balls from the pot into the bowl.",
+      "category": "Tool use",
+      "platform": "ALOHA",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/037.mp4",
+        "poster": "/media/task/037.webp",
+        "label": "Front camera"
+      }
+    },
+    {
+      "id": "038",
+      "description": "Attach the small clip to the paper.",
+      "category": "Articulated objects",
+      "platform": "Ego",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/038.mp4",
+        "poster": "/media/task/038.webp",
+        "label": "Camera 2"
+      },
+      "cameraStills": [
+        {
+          "label": "Camera 2",
+          "src": "/media/task/038-view-2.webp"
+        },
+        {
+          "label": "Camera 0",
+          "src": "/media/task/038-view-0.webp"
+        },
+        {
+          "label": "Camera 1",
+          "src": "/media/task/038-view-1.webp"
+        },
+        {
+          "label": "Camera 3",
+          "src": "/media/task/038-view-3.webp"
+        },
+        {
+          "label": "Camera 4",
+          "src": "/media/task/038-view-4.webp"
+        },
+        {
+          "label": "Camera 5",
+          "src": "/media/task/038-view-5.webp"
+        }
+      ]
+    },
+    {
+      "id": "039",
+      "description": "Move the box from the table to the front of the cabinet across the room.",
+      "category": "Large workspace",
+      "platform": "Ego",
+      "environment": "real",
+      "stills": [
+        {
+          "src": "/media/task/039_000000.webp",
+          "label": "On the table",
+          "seconds": 0.0
+        },
+        {
+          "src": "/media/task/039_000102.webp",
+          "label": "Carry across room",
+          "seconds": 6.8
+        },
+        {
+          "src": "/media/task/039_000203.webp",
+          "label": "At the cabinet",
+          "seconds": 13.5
+        }
+      ],
+      "clip": {
+        "src": "/media/task/039.mp4",
+        "poster": "/media/task/039.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "040",
+      "description": "Unlock the cabinet with the key and open the door.",
+      "category": "High-precision tasks",
+      "platform": "Ego",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/040.mp4",
+        "poster": "/media/task/040.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "041",
+      "description": "Cut the paper strip along the black line with the scissors.",
+      "category": "Tool use",
+      "platform": "Ego",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/041.mp4",
+        "poster": "/media/task/041.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "042",
+      "description": "Open the document pouch and put the documents inside.",
+      "category": "Long-horizon tasks",
+      "platform": "Ego",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/042.mp4",
+        "poster": "/media/task/042.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "043",
+      "description": "Insert the card into the card holder.",
+      "category": "High-precision tasks",
+      "platform": "Ego",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/043.mp4",
+        "poster": "/media/task/043.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "044",
+      "description": "Pick up the small ball with one gripper and pass it to the other gripper.",
+      "category": "Basic manipulation",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/044.mp4",
+        "poster": "/media/task/044.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "045",
+      "description": "Nest one paper cup inside the other.",
+      "category": "High-precision tasks",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/045.mp4",
+        "poster": "/media/task/045.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "046",
+      "description": "Draw a triangle on the board with the whiteboard marker.",
+      "category": "High-precision tasks",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/046.mp4",
+        "poster": "/media/task/046.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "047",
+      "description": "Pour the small balls from the toy bowl into the toy pot.",
+      "category": "Dynamic interaction",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/047.mp4",
+        "poster": "/media/task/047.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "048",
+      "description": "Use the gripper to transfer the small balls from one container to the other.",
+      "category": "Basic manipulation",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/048.mp4",
+        "poster": "/media/task/048.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "049",
+      "description": "Open the cabinet door with the gripper.",
+      "category": "Articulated objects",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/049.mp4",
+        "poster": "/media/task/049.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "050",
+      "description": "Unfold the phone stand.",
+      "category": "Articulated objects",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/050.mp4",
+        "poster": "/media/task/050.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "051",
+      "description": "Point to the patterns on the whiteboard with the marker.",
+      "category": "High-precision tasks",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/051.mp4",
+        "poster": "/media/task/051.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "052",
+      "description": "Use the tongs to transfer the small balls from one container to the other.",
+      "category": "Tool use",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/052.mp4",
+        "poster": "/media/task/052.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "053",
+      "description": "Turn the knob.",
+      "category": "Articulated objects",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/053.mp4",
+        "poster": "/media/task/053.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "054",
+      "description": "Put the cap on the marker.",
+      "category": "High-precision tasks",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/054.mp4",
+        "poster": "/media/task/054.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "055",
+      "description": "Unzip the suitcase.",
+      "category": "Articulated objects",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/055.mp4",
+        "poster": "/media/task/055.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "056",
+      "description": "Separate the nested paper cups.",
+      "category": "Basic manipulation",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/056.mp4",
+        "poster": "/media/task/056.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "057",
+      "description": "Insert the card reader into the computer's USB port.",
+      "category": "High-precision tasks",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/057.mp4",
+        "poster": "/media/task/057.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "058",
+      "description": "Inspect the cards, turn them face down, then reveal the matching pair.",
+      "category": "Memory & occlusion",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/058.mp4",
+        "poster": "/media/task/058.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "059",
+      "description": "Open the small case and put the items inside.",
+      "category": "Long-horizon tasks",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/059.mp4",
+        "poster": "/media/task/059.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "060",
+      "description": "Stand the fallen yogurt bottle upright on the table.",
+      "category": "Basic manipulation",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/060.mp4",
+        "poster": "/media/task/060.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "061",
+      "description": "Align the toy screw and nut, then screw them together.",
+      "category": "Articulated objects",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/061.mp4",
+        "poster": "/media/task/061.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "062",
+      "description": "Arrange the cylinders on the table in size order.",
+      "category": "High-precision tasks",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/062.mp4",
+        "poster": "/media/task/062.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "063",
+      "description": "Put the cup in the drawer, close it, then reopen it and retrieve the cup.",
+      "category": "Memory & occlusion",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/063.mp4",
+        "poster": "/media/task/063.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "064",
+      "description": "Open the drawer and put the bowl inside.",
+      "category": "Articulated objects",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/064.mp4",
+        "poster": "/media/task/064.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "065",
+      "description": "Move the stack of papers to the other table, then pick up the top sheet.",
+      "category": "Long-horizon tasks",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/065.mp4",
+        "poster": "/media/task/065.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "066",
+      "description": "Close the notebook, put the pens in the pen holder, then place the cup on the plate.",
+      "category": "Long-horizon tasks",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/066.mp4",
+        "poster": "/media/task/066.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "067",
+      "description": "Pull the sheet of paper out from under the objects.",
+      "category": "Physics-driven interaction",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/067.mp4",
+        "poster": "/media/task/067.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "068",
+      "description": "Knock down all the dominoes.",
+      "category": "Physics-driven interaction",
+      "platform": "Finger",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/068.mp4",
+        "poster": "/media/task/068.webp",
+        "label": "Camera 2"
+      }
+    },
+    {
+      "id": "069",
+      "description": "Place the rope in the groove.",
+      "category": "High-precision tasks",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/069.mp4",
+        "poster": "/media/task/069.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "070",
+      "description": "Fold the towel.",
+      "category": "Deformable objects",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/070.mp4",
+        "poster": "/media/task/070.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "071",
+      "description": "Put the pen in the pencil case.",
+      "category": "Basic manipulation",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/071.mp4",
+        "poster": "/media/task/071.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "072",
+      "description": "Flatten the towel.",
+      "category": "Deformable objects",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/072.mp4",
+        "poster": "/media/task/072.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "073",
+      "description": "Put the lid on the pot.",
+      "category": "Basic manipulation",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/073.mp4",
+        "poster": "/media/task/073.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "074",
+      "description": "Insert each cylinder into the slot that matches its size.",
+      "category": "High-precision tasks",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/074.mp4",
+        "poster": "/media/task/074.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "075",
+      "description": "Put the cap on the USB card reader.",
+      "category": "High-precision tasks",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/075.mp4",
+        "poster": "/media/task/075.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "076",
+      "description": "Tie a loose knot in the thick rope.",
+      "category": "Deformable objects",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/076.mp4",
+        "poster": "/media/task/076.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "077",
+      "description": "Use the plate to stop the rolling ball.",
+      "category": "Dynamic interaction",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/077.mp4",
+        "poster": "/media/task/077.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "078",
+      "description": "Hide the ball under a cup, shuffle the three cups, then reveal the ball.",
+      "category": "Memory & occlusion",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/078.mp4",
+        "poster": "/media/task/078.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "079",
+      "description": "Place two paper cups side by side, then stand the third on top of them.",
+      "category": "High-precision tasks",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/079.mp4",
+        "poster": "/media/task/079.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "080",
+      "description": "Put the towel inside the small cabinet.",
+      "category": "Deformable objects",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/080.mp4",
+        "poster": "/media/task/080.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "081",
+      "description": "Strike one ball with the gripper so it hits the ball in front and sends that ball into the dustpan.",
+      "category": "Dynamic interaction",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/081.mp4",
+        "poster": "/media/task/081.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "082",
+      "description": "Put the objects from the table inside the small cabinet.",
+      "category": "Long-horizon tasks",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/082.mp4",
+        "poster": "/media/task/082.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "083",
+      "description": "Open the notebook on the table.",
+      "category": "Articulated objects",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/083.mp4",
+        "poster": "/media/task/083.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "084",
+      "description": "Fold the towel and put it inside the small cabinet.",
+      "category": "Long-horizon tasks",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/084.mp4",
+        "poster": "/media/task/084.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "085",
+      "description": "Plug the charger into the power strip.",
+      "category": "High-precision tasks",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/085.mp4",
+        "poster": "/media/task/085.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "086",
+      "description": "Sweep the small balls into the dustpan with the small shovel.",
+      "category": "Tool use",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/086.mp4",
+        "poster": "/media/task/086.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "087",
+      "description": "Move the small box from the floor onto the table.",
+      "category": "Large workspace",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/087.mp4",
+        "poster": "/media/task/087.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "088",
+      "description": "Place one wooden block on top of the other two.",
+      "category": "High-precision tasks",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/088.mp4",
+        "poster": "/media/task/088.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "089",
+      "description": "Inspect the colored blocks, cover them, then uncover them in the specified color order.",
+      "category": "Memory & occlusion",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/089.mp4",
+        "poster": "/media/task/089.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "090",
+      "description": "Push the T-shaped block to the center of the table with the gripper.",
+      "category": "Basic manipulation",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/090.mp4",
+        "poster": "/media/task/090.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "091",
+      "description": "Push the bottle to move it.",
+      "category": "Physics-driven interaction",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/091.mp4",
+        "poster": "/media/task/091.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "092",
+      "description": "Rotate the T-shaped block on the table by 180 degrees.",
+      "category": "Basic manipulation",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/092.mp4",
+        "poster": "/media/task/092.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "093",
+      "description": "Catch the ball rolling down the ramp with the paper cup.",
+      "category": "Dynamic interaction",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/093.mp4",
+        "poster": "/media/task/093.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "094",
+      "description": "Pick up the small balls from the table and place them in the container.",
+      "category": "Basic manipulation",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/094.mp4",
+        "poster": "/media/task/094.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "095",
+      "description": "Stack the two plates.",
+      "category": "Basic manipulation",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/095.mp4",
+        "poster": "/media/task/095.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "096",
+      "description": "Push the cylinder with the gripper so it rolls up the ramp.",
+      "category": "Physics-driven interaction",
+      "platform": "Gripper",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/096.mp4",
+        "poster": "/media/task/096.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "097",
+      "description": "Put the three balls into the paper cup.",
+      "category": "Basic manipulation",
+      "platform": "UMI Single",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/097.mp4",
+        "poster": "/media/task/097.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "098",
+      "description": "Push the ball with the gripper to the black marker.",
+      "category": "Dynamic interaction",
+      "platform": "UMI Single",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/098.mp4",
+        "poster": "/media/task/098.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "099",
+      "description": "Place the paper cup on the plate.",
+      "category": "Basic manipulation",
+      "platform": "UMI Single",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/099.mp4",
+        "poster": "/media/task/099.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "100",
+      "description": "Put the pen into the pen holder.",
+      "category": "Basic manipulation",
+      "platform": "UMI Single",
+      "environment": "real",
+      "clip": {
+        "src": "/media/task/100.mp4",
+        "poster": "/media/task/100.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "101",
+      "description": "Place the croissant on the plate, with the plate and cup in their marked areas.",
+      "category": "Long-horizon tasks",
+      "platform": "Simulation",
+      "environment": "simulation",
+      "clip": {
+        "src": "/media/task/101.mp4",
+        "poster": "/media/task/101.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "102",
+      "description": "Show both sides of the power bank to the camera, then return it green-side up.",
+      "category": "Basic manipulation",
+      "platform": "Simulation",
+      "environment": "simulation",
+      "clip": {
+        "src": "/media/task/102.mp4",
+        "poster": "/media/task/102.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "103",
+      "description": "Move the keyboard to the marked area and restore the surrounding obstacles.",
+      "category": "Long-horizon tasks",
+      "platform": "Simulation",
+      "environment": "simulation",
+      "clip": {
+        "src": "/media/task/103.mp4",
+        "poster": "/media/task/103.webp",
+        "label": "Camera 0"
+      }
+    },
+    {
+      "id": "104",
+      "description": "Place the yellow middle book in the marked area and restack the remaining books.",
+      "category": "Long-horizon tasks",
+      "platform": "Simulation",
+      "environment": "simulation",
+      "clip": {
+        "src": "/media/task/104.mp4",
+        "poster": "/media/task/104.webp",
+        "label": "Camera 0"
+      }
+    }
+  ]
+}

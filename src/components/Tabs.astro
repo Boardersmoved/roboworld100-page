@@ -1,0 +1,72 @@
+---
+interface Props {
+  label: string;
+  tabs: { id: string; label: string; title?: string }[];
+  variant?: "segmented" | "line";
+}
+const { label, tabs, variant = "line" } = Astro.props;
+---
+<div class:list={["tabs", `tabs-${variant}`]} data-tabs>
+  <div class="tab-strip" role="tablist" aria-label={label} hidden>
+    {tabs.map((tab, index) => <button type="button" role="tab" id={`${tab.id}-tab`} aria-controls={tab.id} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1}>
+      {tab.title ? <><span class="mono">{tab.label}</span><span class="tab-divider" aria-hidden="true"> — </span><strong>{tab.title}</strong></> : tab.label}
+    </button>)}
+  </div>
+  <slot />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-tabs]").forEach(group => {
+    const strip = group.querySelector<HTMLElement>("[role=tablist]")!;
+    const tabs = [...strip.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")!)!);
+    function select(index: number) {
+      tabs.forEach((tab, position) => {
+        const active = index === position;
+        tab.tabIndex = active ? 0 : -1;
+        tab.setAttribute("aria-selected", String(active));
+        const panel = panels[position];
+        panel.hidden = !active;
+        if (!active) panel.querySelectorAll("video").forEach(video => video.pause());
+      });
+      const tab = tabs[index];
+      if (tab.offsetLeft < strip.scrollLeft || tab.offsetLeft + tab.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+        strip.scrollTo({ left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2 });
+      }
+      group.dispatchEvent(new CustomEvent("panelchange", { bubbles: true, detail: panels[index] }));
+    }
+    function revealHash(shouldScroll = false) {
+      const target = document.getElementById(location.hash.slice(1));
+      const index = panels.findIndex(panel => target && panel.contains(target));
+      if (index === -1) return false;
+      select(index);
+      if (shouldScroll) {
+        const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+        requestAnimationFrame(() => target?.scrollIntoView({ behavior, block: "start" }));
+      }
+      return true;
+    }
+    const navEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const isReload = navEntry?.type === "reload";
+    strip.hidden = false;
+    if (!revealHash(!isReload)) {
+      select(0);
+    } else if (isReload && panels.some(panel => `#${panel.id}` === location.hash)) {
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
+    window.addEventListener("hashchange", () => revealHash(true));
+    function choose(index: number) {
+      select(index);
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => choose(index));
+      tab.addEventListener("keydown", event => {
+        const next = { ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        choose(next);
+        tabs[next].focus({ preventScroll: true });
+      });
+    });
+  });
+</script>

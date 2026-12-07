@@ -1,0 +1,30 @@
+---
+import tasks from "../data/tasks.json";
+import { base, withBase } from "../lib/url";
+
+interface Props { footer?: boolean; }
+const { footer = false } = Astro.props;
+const tasksHref = withBase("tasks/");
+const inCatalog = Astro.url.pathname.startsWith(tasksHref) || Astro.url.pathname.startsWith("/tasks");
+const links = [
+  ["Tasks", withBase("#dataset-and-task-examples")],
+  ["Evaluation", withBase("#model-comparison")],
+  ["Experiments", withBase("#experiments")],
+  [`Catalog (${tasks.entries.length})`, tasksHref],
+];
+---
+<nav class="shell nav-inner" aria-label={footer ? "Footer navigation" : "Project navigation"}>
+  {footer ? (
+    <div class="footer-identity">
+      <a class="wordmark-text" href={base} aria-label="RoboWorld100 home" aria-current={!inCatalog ? "page" : undefined}>RoboWorld100</a>
+      <p class="site-credit">Adapted from <a href="https://research-template.roman.technology" rel="nofollow">Roman Hauksson-Neill’s project page template</a>.</p>
+    </div>
+  ) : (
+    <div class="nav-brand">
+      <img class="brand-simate" src={withBase("logos/simate-wordmark.png")} width="508" height="128" alt="SIMATE" />
+      <span class="brand-divider" aria-hidden="true"></span>
+      <a class="wordmark-text" href={base} aria-label="RoboWorld100 home" aria-current={!inCatalog ? "page" : undefined}>RoboWorld100</a>
+    </div>
+  )}
+  <ul class="nav-sections">{links.map(([label, href]) => <li><a href={href} aria-current={inCatalog && href === tasksHref ? "page" : undefined}>{label}</a></li>)}</ul>
+</nav>

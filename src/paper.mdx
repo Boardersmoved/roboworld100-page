@@ -1,0 +1,74 @@
+---
+title: "RoboWorld100: Learning and Evaluating Robot World Models from Diverse Play"
+theme: light
+favicon: favicon.svg
+description: A benchmark for training and evaluating action-conditioned robot world models with task-relevant human play across 104 task–platform settings.
+thumbnail: media/film-poster.jpg
+---
+
+import Header from "./components/Header.astro";
+import ProjectFilm from "./components/ProjectFilm.astro";
+import PlatformScope from "./components/PlatformScope.astro";
+import TaskSelection from "./components/TaskSelection.astro";
+import EvaluationArchitecture from "./components/EvaluationArchitecture.astro";
+import ModelExamples from "./components/ModelExamples.astro";
+import { Content as ExperimentResults } from "./experiments.mdx";
+import { affiliations, authors, paperTitle } from "./data/paper";
+
+<div class="hero">
+  <Header projectName="RoboWorld100" title={paperTitle} authors={authors} affiliations={affiliations} />
+  <ProjectFilm />
+</div>
+
+<section class="section-band abstract-band" aria-labelledby="overview">
+  <div class="shell">
+    <div class="section-intro">
+      <p class="section-kicker mono">01 · OVERVIEW</p>
+      <h2 id="overview">Learning from Diverse Robot Play</h2>
+    </div>
+    <div class="abstract-copy">
+      <h3 id="tldr">TL;DR</h3>
+      <p><strong>RoboWorld100</strong> is a human-play dataset, benchmark, and evaluation protocol for action-conditioned robot world models across <strong>104 task–platform settings</strong>, <strong>9 platforms</strong>, and <strong>10 interaction categories</strong>. Evaluating <strong>visual fidelity</strong>, <strong>action consistency</strong>, and <strong>task-progress consistency</strong>—alongside closed-loop policy evaluation and in-model RL—shows that task-relevant play yields more faithful rollouts and <strong>+36.6 pp</strong> higher real-robot success.</p>
+    </div>
+    <ol class="contribution-grid" aria-label="Core design principles">
+      <li>
+        <h3><span class="mono">01 ·</span> Task-Relevant Play</h3>
+        <p>Operators explore each task without a prescribed solution, capturing failed attempts, recoveries, and alternative strategies through play.</p>
+      </li>
+      <li>
+        <h3><span class="mono">02 ·</span> Bounded Micro-Worlds</h3>
+        <p>About 13,000 trajectories span 104 real and simulated settings, each defined by its embodiment, observation–action interface, and scene.</p>
+      </li>
+      <li>
+        <h3><span class="mono">03 ·</span> Beyond Visual Resemblance</h3>
+        <p>Paired rollouts test visual, motion, and progress agreement; closed-loop policy evaluation and in-model RL test usefulness on hardware.</p>
+      </li>
+    </ol>
+    <PlatformScope />
+  </div>
+</section>
+
+<section class="section-band" aria-labelledby="dataset-and-task-examples">
+  <div class="shell">
+    <div class="section-intro">
+      <p class="section-kicker mono">02 · DATASET</p>
+      <h2 id="dataset-and-task-examples">Interactive Dataset Explorer</h2>
+      <p>Filter all <strong>104 playable settings</strong> by interaction category and platform; valid failed and partial attempts are retained alongside successes under the same goal.</p>
+    </div>
+    <TaskSelection />
+  </div>
+</section>
+
+<section class="section-band evaluation-band" aria-labelledby="model-comparison">
+  <div class="shell">
+    <div class="section-intro">
+      <p class="section-kicker mono">03 · EVALUATION</p>
+      <h2 id="model-comparison">Evaluation Protocol &amp; Model Predictions</h2>
+      <p>Held-out rollouts are paired against real recordings from identical starting frames and actions, scored separately across three complementary axes.</p>
+    </div>
+    <EvaluationArchitecture />
+    <ModelExamples />
+  </div>
+</section>
+
+<ExperimentResults />

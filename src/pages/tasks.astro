@@ -1,0 +1,21 @@
+---
+import ResearchPage from "../layouts/ResearchPage.astro";
+import TaskExplorer from "../components/TaskExplorer.astro";
+import tasks from "../data/tasks.json";
+import { withBase } from "../lib/url";
+
+const clipCount = tasks.entries.filter(task => task.clip).length;
+const count = tasks.entries.length;
+---
+<ResearchPage title="Task catalog · RoboWorld100" description="Browse the task goals, robot platforms, camera views and recordings in RoboWorld100." favicon="favicon.svg" theme="light">
+  <section class="catalog-page shell" aria-labelledby="catalog-title">
+    <div class="catalog-intro">
+      <a class="text-link catalog-back" href={withBase("#dataset-and-task-examples")}>← Project overview</a>
+      <p class="section-kicker mono">ROBOWORLD100 · DATASET</p>
+      <h1 id="catalog-title">Task Catalog</h1>
+      <p>Explore {count} task–platform settings across nine platforms. Open any setting to inspect its recording or camera views.</p>
+      <p class="catalog-inventory mono">{clipCount} play clips <span aria-hidden="true">·</span> 9 platforms <span aria-hidden="true">·</span> 10 interaction categories</p>
+    </div>
+    <TaskExplorer catalog />
+  </section>
+</ResearchPage>

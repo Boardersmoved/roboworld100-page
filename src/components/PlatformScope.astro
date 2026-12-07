@@ -1,0 +1,54 @@
+---
+import type { ImageMetadata } from "astro";
+import { categories, platforms } from "../data/task-taxonomy";
+import { withBase } from "../lib/url";
+
+const images = import.meta.glob<{ default: ImageMetadata }>("../assets/platforms/*.webp", { eager: true });
+const components = [
+  ["Joint / Body State", "Joint angles or base, torso & head motion"],
+  ["Camera Pose 9D", "3D position + 6D rotation"],
+  ["Effector Pose 7D/9D", "3D position + quaternion or 6D rotation"],
+  ["Fingertips 15D", "3D position for each of five fingers"],
+  ["Gripper 1D", "Scalar command, state or opening width"],
+];
+const views = ["Eyes", "Head", "Egocentric", "Wrists", "Top", "Chest"];
+---
+<section class="platform-scope" aria-labelledby="benchmark-scope">
+  <div class="section-intro">
+    <p class="section-kicker mono">DATA COLLECTION, PROCESSING &amp; TRAINING</p>
+    <h3 id="benchmark-scope">Nine Platforms, One Modular Action Schema</h3>
+    <p>Episode-level splits (<strong>100 train / 20 eval / 5 long-rollout</strong> per setting) prevent leakage. Multi-view video aligns with native <strong>10D–57D</strong> actions across nine platforms, including 6-camera VIO and MANO hand reconstruction for Ego.</p>
+  </div>
+  <ul class="platform-matrix">
+    {platforms.map(platform => {
+      const image = images[`../assets/platforms/${platform.image}.webp`].default;
+      return <li><a class="platform-card" href={withBase(`?platform=${platform.key}#dataset-and-task-examples`)} data-explore-platform={platform.key}>
+        <div class="platform-plate">
+          <img src={image.src} width={image.width} height={image.height} alt="" loading="lazy" decoding="async" />
+          <span class="platform-dimension mono">{platform.dimensions}D</span>
+        </div>
+        <div class="platform-card-body">
+          <h4>{platform.label}</h4>
+          <span class="platform-camera mono">{platform.cameras}</span>
+          <span class="platform-count mono">{platform.count} settings <span aria-hidden="true">↘</span></span>
+        </div>
+      </a></li>;
+    })}
+  </ul>
+  <div class="action-schema">
+    <h4>Unified Modular Action Components</h4>
+    <dl>{components.map(([name, description]) => <div><dt class="mono">{name}</dt><dd>{description}</dd></div>)}</dl>
+  </div>
+  <div class="scope-inventory">
+    <section aria-labelledby="interaction-categories">
+      <h4 id="interaction-categories">10 Interaction Categories</h4>
+      <ol class="scope-categories">
+        {categories.map(({ label, code }) => <li><span class="mono">{code}</span>{label}</li>)}
+      </ol>
+    </section>
+    <section aria-labelledby="camera-views">
+      <h4 id="camera-views">6 Camera-View Types</h4>
+      <ul class="scope-views mono">{views.map(view => <li>{view}</li>)}</ul>
+    </section>
+  </div>
+</section>

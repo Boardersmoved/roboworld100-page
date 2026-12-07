@@ -1,0 +1,45 @@
+---
+import { Icon } from "astro-icon/components";
+import TaskViews from "./TaskViews.astro";
+import type tasks from "../data/tasks.json";
+import { categories } from "../data/task-taxonomy";
+import { filterKey } from "../lib/filter-key";
+import { withBase } from "../lib/url";
+
+interface Props { task: (typeof tasks.entries)[number]; catalog: boolean; hidden: boolean }
+const { task, catalog, hidden } = Astro.props;
+const category = categories.find(item => item.name === task.category)!;
+const rawPoster = task.clip?.poster ?? task.stills?.[0]?.src;
+const poster = rawPoster ? withBase(rawPoster) : undefined;
+const clipSrc = task.clip ? withBase(task.clip.src) : undefined;
+const mediaLabel = task.cameraStills ? `${task.cameraStills.length} Views` : task.clip ? "Play clip" : "Still";
+const isModelCase = task.id === "011" || task.id === "086";
+---
+<article class="task-tile" id={catalog ? `task-${task.id}` : undefined} data-task-card={task.id} data-category={category.key} data-platform={filterKey(task.platform)} data-media={task.clip ? "clips" : "stills"} data-query={`${task.id} task-${task.id} ${task.description} ${task.category} ${category.label} ${task.platform}`.toLowerCase()} hidden={hidden}>
+  <div class="task-media">
+    <img src={poster} width="480" height="270" loading="lazy" decoding="async" alt="" />
+    {!catalog && clipSrc && <video data-src={clipSrc} poster={poster} playsinline muted preload="none" loop aria-hidden="true"></video>}
+    <span class="media-chip mono">{task.id} · {task.platform}</span>
+    <span class="media-chip media-kind mono">{mediaLabel}</span>
+    {!catalog && task.clip && <button class="clip-toggle" type="button" aria-label={`Play: ${task.description}`} data-description={task.description} aria-pressed="false" hidden>
+      <span class="clip-icon"><Icon name="ri:play-fill" class="icon-play" /><Icon name="ri:pause-fill" class="icon-pause" /></span>
+    </button>}
+  </div>
+  <div class="task-tile-copy">
+    <p class="task-tile-category mono">{category.code} · {category.label}</p>
+    <h3>{catalog ? <a class="catalog-trigger" href={`#task-${task.id}`} aria-haspopup="dialog">{task.description}</a> : task.description}</h3>
+    {!catalog && <a class="text-link task-inspect" href={withBase(`tasks/#task-${task.id}`)}>Inspect ↗<span class="sr-only"> task {task.id}</span></a>}
+  </div>
+  {catalog && <template>
+    <div class="task-detail-content">
+      <p class="mono task-detail-id">{task.id} · {task.platform}</p>
+      <h2 id="task-dialog-title">{task.description}</h2>
+      <p class="task-detail-meta mono"><span>{category.label}</span><span>{task.environment === "simulation" ? "Simulated environment" : "Real-world collection"}{task.clip && ` · ${task.clip.label}`}</span></p>
+      {clipSrc && <div class="cinema"><video src={clipSrc} poster={poster} controls playsinline preload="none" aria-label={task.description}></video></div>}
+      {task.stills && <div class="recorded-frames">{task.stills.map(still => <figure><a href={withBase(still.src)} data-lightbox aria-label={`Enlarge ${still.label}`}><img loading="lazy" src={withBase(still.src)} alt={still.label} /></a><figcaption>{still.label}</figcaption></figure>)}</div>}
+      {task.cameraStills && <TaskViews views={task.cameraStills} />}
+      {isModelCase && <a class="text-link" href={withBase(`#case-${task.id}`)}>See model predictions →</a>}
+    </div>
+  </template>}
+  <noscript><a class="text-link catalog-fallback" href={clipSrc ?? poster}>Open task media ↗</a></noscript>
+</article>

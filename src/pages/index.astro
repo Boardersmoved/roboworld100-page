@@ -1,0 +1,9 @@
+---
+import ResearchPage from "../layouts/ResearchPage.astro";
+import Table from "../components/Table.astro";
+import { Content, frontmatter } from "../paper.mdx";
+import { authors, paperTitle } from "../data/paper";
+---
+<ResearchPage title={frontmatter.title} description={frontmatter.description} favicon={frontmatter.favicon} thumbnail={frontmatter.thumbnail} theme="light" citation={{ title: paperTitle, authors: authors.map(author => author.name) }}>
+  <Content components={{ table: Table }} />
+</ResearchPage>

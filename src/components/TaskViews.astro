@@ -1,0 +1,13 @@
+---
+import { withBase } from "../lib/url";
+interface Props { views: { label: string; src: string }[]; }
+const { views } = Astro.props;
+---
+<div class="camera-views">
+  <h3>Six camera views</h3>
+  <p>One recorded moment, seen from each camera.</p>
+  <img class="selected-view" src={withBase(views[0].src)} alt={`Task 038 · ${views[0].label}`} loading="lazy" />
+  <div class="camera-controls line-controls mono" role="group" aria-label="Select a camera view">
+    {views.map((view, index) => <button type="button" data-camera-src={withBase(view.src)} aria-pressed={index === 0}>{view.label}</button>)}
+  </div>
+</div>

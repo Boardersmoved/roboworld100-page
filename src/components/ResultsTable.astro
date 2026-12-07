@@ -1,0 +1,112 @@
+---
+import Table from "./Table.astro";
+
+interface Props {
+  title: string;
+  number: number;
+  labels: string[];
+  rows: string[][];
+  rowHeader?: number;
+  groups?: { label: string; columns: number }[];
+  highlightBest?: boolean;
+  compareBy?: "group" | "metric" | "success";
+  filterLabel?: string;
+  defaultFilter?: string;
+}
+
+const { title, number, labels, rows, rowHeader = 0, groups, highlightBest = true, compareBy, filterLabel, defaultFilter } = Astro.props;
+const filterValues = filterLabel ? [...new Set(rows.map(row => row[0]))] : [];
+const initialFilter = filterLabel ? (defaultFilter && filterValues.includes(defaultFilter) ? defaultFilter : filterValues[0] ?? "__all__") : undefined;
+
+const parseValue = (value: string) => {
+  const text = value.trim().replace(/^−/, "-");
+  const fraction = text.match(/^(\d+)\/(\d+)$/);
+  if (fraction) return 100 * Number(fraction[1]) / Number(fraction[2]);
+  return /^[+-]?\d+(?:\.\d+)?(?:%| \[.*\])?$/.test(text) ? Number.parseFloat(text) : NaN;
+};
+function isBest(row: string[], column: number) {
+  if (!highlightBest || !Number.isFinite(parseValue(row[column]))) return false;
+  const label = labels[column];
+  const direction = compareBy === "metric" ? row[0].at(-1) : compareBy === "success" ? "↑" :
+    label.at(-1) === "↑" || label.at(-1) === "↓" ? label.at(-1) :
+    label.startsWith("Degradation") ? "↓" : ["Early", "Middle", "Late"].includes(label) ?
+      (/^(PSNR|SSIM|Progress)/.test(row[0]) ? "↑" : "↓") : undefined;
+  if (!direction || !["↑", "↓"].includes(direction)) return false;
+  const peers = compareBy === "metric" || compareBy === "success" ? row.slice(1) :
+    rows.filter(peer => compareBy !== "group" || peer[0] === row[0]).map(peer => peer[column]);
+  const values = peers.map(parseValue).filter(Number.isFinite);
+  if (values.length < 2) return false;
+  return parseValue(row[column]) === (direction === "↑" ? Math.max(...values) : Math.min(...values));
+}
+const caption = `Table ${number}. ${title}`;
+---
+{filterLabel ? (
+  <div class="table-filter-block" data-table-filter data-initial={initialFilter}>
+    <div class="table-subfilter" role="group" aria-label={`Filter Table ${number} by ${filterLabel}`}>
+      <span class="table-subfilter-label mono">By {filterLabel}</span>
+      <div class="explorer-pills table-subfilter-pills">
+        {filterValues.map(value => (
+          <button type="button" data-filter-value={value} aria-pressed={value === initialFilter}>{value}</button>
+        ))}
+        <button type="button" data-filter-value="__all__" aria-pressed={initialFilter === "__all__"}>All ({filterValues.length})</button>
+      </div>
+    </div>
+    <Table label={caption}>
+      <caption><strong>Table {number}.</strong> {title} <span class="table-filter-active mono" data-filter-badge>{initialFilter !== "__all__" ? `· ${initialFilter}` : ""}</span></caption>
+      {groups && <colgroup span="1"></colgroup>}
+      {groups?.map(group => <colgroup span={group.columns}></colgroup>)}
+      <thead>
+        {groups && <tr class="table-groups"><th scope="col" rowspan="2">{labels[0]}</th>{groups.map(group => <th scope="colgroup" colspan={group.columns}>{group.label}</th>)}</tr>}
+        <tr>{labels.slice(groups ? 1 : 0).map((label, index) => <th scope="col" class:list={{ "numeric-head": rows.some(row => Number.isFinite(parseValue(row[index + (groups ? 1 : 0)]))) }}>{label}</th>)}</tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr data-group={row[0]} hidden={initialFilter !== "__all__" && row[0] !== initialFilter}>
+            {row.map((value, column) => column === rowHeader ? <th scope="row">{value}</th> :
+              <td class:list={{ "numeric": /^\s*[+\-−]?\d/.test(value) || value === "—", "best-value": isBest(row, column) }}>{value}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </Table>
+  </div>
+) : (
+  <Table label={caption}>
+    <caption><strong>Table {number}.</strong> {title}</caption>
+    {groups && <colgroup span="1"></colgroup>}
+    {groups?.map(group => <colgroup span={group.columns}></colgroup>)}
+    <thead>
+      {groups && <tr class="table-groups"><th scope="col" rowspan="2">{labels[0]}</th>{groups.map(group => <th scope="colgroup" colspan={group.columns}>{group.label}</th>)}</tr>}
+      <tr>{labels.slice(groups ? 1 : 0).map((label, index) => <th scope="col" class:list={{ "numeric-head": rows.some(row => Number.isFinite(parseValue(row[index + (groups ? 1 : 0)]))) }}>{label}</th>)}</tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          {row.map((value, column) => column === rowHeader ? <th scope="row">{value}</th> :
+            <td class:list={{ "numeric": /^\s*[+\-−]?\d/.test(value) || value === "—", "best-value": isBest(row, column) }}>{value}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </Table>
+)}
+
+<script>
+  for (const block of document.querySelectorAll<HTMLElement>("[data-table-filter]")) {
+    if (block.dataset.bound === "true") continue;
+    block.dataset.bound = "true";
+    const buttons = [...block.querySelectorAll<HTMLButtonElement>("[data-filter-value]")];
+    const rows = [...block.querySelectorAll<HTMLTableRowElement>("tbody tr[data-group]")];
+    const badge = block.querySelector<HTMLElement>("[data-filter-badge]");
+    const table = block.querySelector<HTMLTableElement>("table");
+
+    function apply(value: string) {
+      const showAll = value === "__all__";
+      buttons.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.filterValue === value)));
+      rows.forEach(row => { row.hidden = !showAll && row.dataset.group !== value; });
+      if (table) table.classList.toggle("single-group-view", !showAll);
+      if (badge) badge.textContent = showAll ? "" : `· ${value}`;
+    }
+
+    buttons.forEach(btn => btn.addEventListener("click", () => apply(btn.dataset.filterValue!)));
+    apply(block.dataset.initial || "__all__");
+  }
+</script>

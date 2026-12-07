@@ -1,0 +1,29 @@
+---
+import { Icon } from "astro-icon/components";
+import { withBase } from "../lib/url";
+---
+<section class="film-block shell" id="teaser-film" aria-labelledby="film-heading">
+  <h2 id="film-heading" class="sr-only">Project film</h2>
+  <div class="film-screen cinema">
+    <video src={withBase("media/roboworld100-film.mp4")} poster={withBase("media/film-poster.jpg")} width="1920" height="1080" controls playsinline preload="none" aria-label="RoboWorld100 project film"></video>
+    <button class="film-cover" type="button" aria-label="Play the RoboWorld100 project film" hidden>
+      <img src={withBase("media/film-poster.jpg")} width="1920" height="1080" alt="" />
+      <span class="film-play"><Icon name="ri:play-fill" aria-hidden="true" /> Watch film <span class="mono">02:43</span></span>
+    </button>
+  </div>
+</section>
+
+<script>
+  const screen = document.querySelector<HTMLElement>(".film-screen")!;
+  const player = screen.querySelector("video")!;
+  const cover = screen.querySelector("button")!;
+  player.controls = false;
+  cover.hidden = false;
+  cover.addEventListener("click", () => {
+    player.controls = true;
+    player.setAttribute("tabindex", "0");
+    player.focus({ preventScroll: true });
+    cover.hidden = true;
+    void player.play().catch(() => undefined);
+  });
+</script>

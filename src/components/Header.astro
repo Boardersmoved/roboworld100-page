@@ -10,9 +10,9 @@ const { projectName, title, authors, affiliations } = Astro.props;
 const authorRows = [authors.slice(0, 5), authors.slice(5)];
 const affiliationRows = [affiliations.slice(0, 4), affiliations.slice(4)];
 const resources = [
-  { label: "Paper", status: "" },
-  { label: "Code", status: "Coming soon" },
-  { label: "Data", status: "Coming soon" },
+  { label: "Paper", planned: false },
+  { label: "Code", planned: true },
+  { label: "Data", planned: true },
 ];
 ---
 <header class="hero-header shell">
@@ -44,11 +44,23 @@ const resources = [
     ))}
   </ul>
   <div class="resource-links" aria-label="Project resources">
-    {resources.map(({ label, status }) => (
-      <button class:list={["resource-button", status && "is-soon"]} type="button" disabled>
+    {resources.map(({ label, planned }) => (
+      <button class:list={["resource-button", planned && "is-soon"]} type="button" disabled>
+        {planned && <span class="timeline-dot is-pending" aria-hidden="true"></span>}
         <span>{label}</span>
-        {status && <span class="resource-badge mono">{status}</span>}
+        {planned && <span class="resource-badge mono">Dec 2026</span>}
       </button>
     ))}
   </div>
+  <ol class="release-timeline mono" aria-label="Release timeline">
+    <li class="timeline-step is-live">
+      <span class="timeline-dot" aria-hidden="true"></span>
+      <span><strong>Now</strong> · Project page &amp; film</span>
+    </li>
+    <li class="timeline-connector" aria-hidden="true"></li>
+    <li class="timeline-step">
+      <span class="timeline-dot is-pending" aria-hidden="true"></span>
+      <span><strong>By late Dec 2026</strong> · Code &amp; dataset release</span>
+    </li>
+  </ol>
 </header>

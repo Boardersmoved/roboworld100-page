@@ -2,8 +2,8 @@
 import ResearchPage from "../layouts/ResearchPage.astro";
 import Table from "../components/Table.astro";
 import { Content, frontmatter } from "../paper.mdx";
-import { authors, paperTitle } from "../data/paper";
+import { authors, paperArxivId, paperFullTitle, paperPrimaryClass, paperUrl, paperYear } from "../data/paper";
 ---
-<ResearchPage title={frontmatter.title} description={frontmatter.description} favicon={frontmatter.favicon} thumbnail={frontmatter.thumbnail} theme="light" citation={{ title: paperTitle, authors: authors.map(author => author.name) }}>
+<ResearchPage title={frontmatter.title} description={frontmatter.description} favicon={frontmatter.favicon} thumbnail={frontmatter.thumbnail} theme="light" citation={{ citationKey: "gong2026roboworld100", title: paperFullTitle, authors: authors.map(author => author.name), year: paperYear, eprint: paperArxivId, primaryClass: paperPrimaryClass, url: paperUrl }}>
   <Content components={{ table: Table }} />
 </ResearchPage>

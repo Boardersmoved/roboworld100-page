@@ -93,7 +93,11 @@ strong { font-weight: 600; color: var(--ink-primary); }
 .affiliation-logo-item img { height: 44px; width: auto; max-width: 52px; object-fit: contain; display: block; }
 .affiliation-logo-item img[src$="simate.svg"] { height: 37px; width: 37px; }
 .resource-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1.5rem; }
-.resource-button { display: inline-flex; align-items: center; justify-content: center; gap: .42rem; min-height: 2.4rem; padding: .42rem .92rem; border: 1px solid var(--rule-hairline); border-radius: 6px; background: var(--surface-white); color: var(--ink-primary); font-size: .84rem; font-weight: 500; }
+.resource-button { display: inline-flex; align-items: center; justify-content: center; gap: .42rem; min-height: 2.4rem; padding: .42rem .92rem; border: 1px solid var(--rule-hairline); border-radius: 6px; background: var(--surface-white); color: var(--ink-primary); font-size: .84rem; font-weight: 500; text-decoration: none; }
+.resource-button.is-live { background: var(--ink-primary); border-color: var(--ink-primary); color: var(--surface-white); transition: background-color 140ms ease, border-color 140ms ease; }
+.resource-button.is-live:hover { background: var(--accent); border-color: var(--accent); }
+.resource-icon { width: .95rem; height: .95rem; flex-shrink: 0; }
+.resource-arrow { font-size: .78em; opacity: .78; line-height: 1; }
 .resource-button.is-soon { color: var(--ink-body); background: var(--surface-soft); }
 .resource-badge { font-size: .68rem; font-weight: 500; color: var(--ink-muted); padding: .12rem .38rem; border-radius: 4px; background: var(--surface-white); border: 1px solid var(--border-card); line-height: 1.2; }
 .timeline-dot { width: .45rem; height: .45rem; border-radius: 50%; background: var(--accent); flex-shrink: 0; }

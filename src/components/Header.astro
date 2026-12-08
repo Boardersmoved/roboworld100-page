@@ -1,5 +1,6 @@
 ---
 import { withBase } from "../lib/url";
+import { paperArxivId, paperUrl } from "../data/paper";
 interface Props {
   projectName: string;
   title: string;
@@ -9,8 +10,8 @@ interface Props {
 const { projectName, title, authors, affiliations } = Astro.props;
 const authorRows = [authors.slice(0, 5), authors.slice(5)];
 const affiliationRows = [affiliations.slice(0, 4), affiliations.slice(4)];
-const resources = [
-  { label: "Paper", planned: false },
+const resources: { label: string; href?: string; planned: boolean; title?: string }[] = [
+  { label: "Paper", href: paperUrl, planned: false, title: `Read paper on arXiv (${paperArxivId})` },
   { label: "Code", planned: true },
   { label: "Data", planned: true },
 ];
@@ -43,12 +44,24 @@ const resources = [
     ))}
   </ul>
   <div class="resource-links" aria-label="Project resources">
-    {resources.map(({ label, planned }) => (
-      <button class:list={["resource-button", planned && "is-soon"]} type="button" disabled>
-        {planned && <span class="timeline-dot is-pending" aria-hidden="true"></span>}
-        <span>{label}</span>
-        {planned && <span class="resource-badge mono">Dec 2026</span>}
-      </button>
+    {resources.map(({ label, href, planned, title: linkTitle }) => (
+      href ? (
+        <a class="resource-button is-live" href={href} target="_blank" rel="noopener noreferrer" title={linkTitle}>
+          <svg class="resource-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 2.25h5.5L13 5.75v8H4v-11.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+            <path d="M9.25 2.5v3.5h3.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+            <path d="M6.25 8.5h4.5M6.25 11h3.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+          </svg>
+          <span>{label}</span>
+          <span class="resource-arrow" aria-hidden="true">↗</span>
+        </a>
+      ) : (
+        <button class:list={["resource-button", planned && "is-soon"]} type="button" disabled>
+          {planned && <span class="timeline-dot is-pending" aria-hidden="true"></span>}
+          <span>{label}</span>
+          {planned && <span class="resource-badge mono">Dec 2026</span>}
+        </button>
+      )
     ))}
   </div>
   <p class="release-timeline mono">

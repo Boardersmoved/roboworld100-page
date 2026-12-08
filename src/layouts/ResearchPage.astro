@@ -11,7 +11,15 @@ interface Props {
   favicon: string;
   thumbnail?: string;
   theme?: "device" | "light" | "dark";
-  citation?: { authors: string[]; title: string };
+  citation?: {
+    citationKey: string;
+    authors: string[];
+    title: string;
+    year: string;
+    eprint: string;
+    primaryClass: string;
+    url: string;
+  };
 }
 
 const {

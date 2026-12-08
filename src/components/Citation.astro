@@ -1,15 +1,33 @@
 ---
-interface Props { authors: string[]; title: string; }
-const { authors, title } = Astro.props;
-const bibtex = `@misc{roboworld100,
-  title  = {${title}},
-  author = {${authors.join(" and\n            ")}}
+interface Props {
+  citationKey: string;
+  authors: string[];
+  title: string;
+  year: string;
+  eprint: string;
+  primaryClass: string;
+  url: string;
+}
+const { citationKey, authors, title, year, eprint, primaryClass, url } = Astro.props;
+const authorLines: string[] = [];
+for (let i = 0; i < authors.length; i += 3) {
+  authorLines.push(authors.slice(i, i + 3).join(" and "));
+}
+const formattedAuthors = authorLines.join(" and\n                   ");
+const bibtex = `@misc{${citationKey},
+  title         = {${title}},
+  author        = {${formattedAuthors}},
+  year          = {${year}},
+  eprint        = {${eprint}},
+  archivePrefix = {arXiv},
+  primaryClass  = {${primaryClass}},
+  url           = {${url}},
 }`;
 ---
 <section class="shell citation-layout" aria-labelledby="citation" data-citation>
     <div class="citation-copy">
       <h2 id="citation">Citation</h2>
-      <p>Use this BibTeX entry to cite RoboWorld100.</p>
+      <p>Use this BibTeX entry to cite RoboWorld100 (<a class="text-link mono" href={url} target="_blank" rel="noopener noreferrer">arXiv:{eprint}</a>).</p>
       <button class="citation-button mono" type="button" hidden>Copy BibTeX</button>
       <span class="sr-only" role="status"></span>
     </div>

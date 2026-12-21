@@ -22,7 +22,7 @@ Open `http://127.0.0.1:4321/`. Run `npm run build` to check types and build the 
 - The Tianji collection example pairs task-centered training episode 0 (left wrist) with the release film’s task 001 play excerpt. They are independent recorded episodes.
 - Set paper, code, dataset, and citation links when the release destinations are available.
 
-The private draft uses the Crisp Editorial Robotics theme and sets `noindex, nofollow`. Google Fonts are requested only by the browser; the build does not fetch them and the page has system fallbacks.
+The site uses the Crisp Editorial Robotics theme and allows search indexing. Google Fonts are requested only by the browser; the build does not fetch them and the page has system fallbacks.
 
 ## Release
 

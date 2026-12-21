@@ -7,6 +7,7 @@ export const paperArxivId = "2612.11069";
 export const paperPrimaryClass = "cs.RO";
 export const paperUrl = `https://arxiv.org/abs/${paperArxivId}`;
 export const datasetUrl = "https://huggingface.co/datasets/SIPAILab/RoboWorld100";
+export const codeUrl = "https://github.com/SIPAILab/RoboWorld100";
 
 export const affiliations = [
   { symbol: "1", text: "Simate", logo: "/logos/simate.svg" },

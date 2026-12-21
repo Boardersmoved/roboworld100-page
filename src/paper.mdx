@@ -13,7 +13,7 @@ import TaskSelection from "./components/TaskSelection.astro";
 import EvaluationArchitecture from "./components/EvaluationArchitecture.astro";
 import ModelExamples from "./components/ModelExamples.astro";
 import { Content as ExperimentResults } from "./experiments.mdx";
-import { affiliations, authors, paperTitle } from "./data/paper";
+import { affiliations, authors, datasetUrl, paperTitle } from "./data/paper";
 
 <div class="hero">
   <Header projectName="RoboWorld100" title={paperTitle} authors={authors} affiliations={affiliations} />
@@ -53,7 +53,7 @@ import { affiliations, authors, paperTitle } from "./data/paper";
     <div class="section-intro">
       <p class="section-kicker mono">02 · DATASET</p>
       <h2 id="dataset-and-task-examples">Interactive Dataset Explorer</h2>
-      <p>Filter all <strong>104 playable settings</strong> by interaction category and platform; valid failed and partial attempts are retained alongside successes under the same goal.</p>
+      <p>Filter all <strong>104 playable settings</strong> by interaction category and platform; valid failed and partial attempts are retained alongside successes under the same goal. Download the full LeRobot v3.0 dataset on <a class="text-link" href={datasetUrl} target="_blank" rel="noopener noreferrer">HuggingFace</a>.</p>
     </div>
     <TaskSelection />
   </div>

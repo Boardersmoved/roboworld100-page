@@ -68,7 +68,9 @@ strong { font-weight: 600; color: var(--ink-primary); }
 .site-credit { margin-top: .25rem; color: var(--ink-muted); font-size: .75rem; }
 
 .hero-header { text-align: center; padding-block: clamp(2rem, 3.8vw, 3.2rem) clamp(1.5rem, 2.8vw, 2.2rem); }
+.hero-eyebrow { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .55rem; }
 .hero-kicker { color: var(--accent); font-size: .875rem; font-weight: 500; letter-spacing: .08em; }
+.venue-badge { display: inline-flex; align-items: center; padding: .16rem .58rem; border: 1px solid #c5dad5; border-radius: 999px; background: var(--surface-tint); color: var(--accent); font-size: .78rem; font-weight: 600; letter-spacing: .05em; line-height: 1.35; }
 .hero { background: var(--surface-white); border-bottom: 1px solid var(--border-card); padding-bottom: clamp(2.5rem, 5vw, 4.75rem); }
 .hero h1 { max-width: 56rem; margin: .65rem auto 1rem; text-wrap: balance; }
 .authors { font-size: 1.08rem; font-weight: 500; line-height: 1.5; color: var(--ink-primary); }

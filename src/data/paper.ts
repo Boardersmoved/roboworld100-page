@@ -1,9 +1,12 @@
 export const paperTitle = "Learning and Evaluating Robot World Models from Diverse Play";
 export const paperFullTitle = "RoboWorld100: Learning and Evaluating Robot World Models from Diverse Play";
-export const paperYear = "2026";
+export const paperVenue = "ICLR 2027";
+export const paperBooktitle = "International Conference on Learning Representations (ICLR)";
+export const paperYear = "2027";
 export const paperArxivId = "2612.11069";
 export const paperPrimaryClass = "cs.RO";
 export const paperUrl = `https://arxiv.org/abs/${paperArxivId}`;
+export const datasetUrl = "https://huggingface.co/datasets/SIPAILab/RoboWorld100";
 
 export const affiliations = [
   { symbol: "1", text: "Simate", logo: "/logos/simate.svg" },

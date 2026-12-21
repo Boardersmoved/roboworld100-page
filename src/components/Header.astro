@@ -1,6 +1,6 @@
 ---
 import { withBase } from "../lib/url";
-import { paperArxivId, paperUrl } from "../data/paper";
+import { datasetUrl, paperArxivId, paperUrl, paperVenue } from "../data/paper";
 interface Props {
   projectName: string;
   title: string;
@@ -10,14 +10,17 @@ interface Props {
 const { projectName, title, authors, affiliations } = Astro.props;
 const authorRows = [authors.slice(0, 5), authors.slice(5)];
 const affiliationRows = [affiliations.slice(0, 4), affiliations.slice(4)];
-const resources: { label: string; href?: string; planned: boolean; title?: string }[] = [
-  { label: "Paper", href: paperUrl, planned: false, title: `Read paper on arXiv (${paperArxivId})` },
-  { label: "Code", planned: true },
-  { label: "Data", planned: true },
+const resources: { label: string; href?: string; planned: boolean; title?: string; icon: "paper" | "data" | "code" }[] = [
+  { label: "Paper", href: paperUrl, planned: false, title: `Read paper on arXiv (${paperArxivId})`, icon: "paper" },
+  { label: "Data", href: datasetUrl, planned: false, title: "Download RoboWorld100 dataset on HuggingFace (SIPAILab/RoboWorld100)", icon: "data" },
+  { label: "Code", planned: true, icon: "code" },
 ];
 ---
 <header class="hero-header shell">
-  <p class="hero-kicker mono">{projectName}</p>
+  <div class="hero-eyebrow">
+    <p class="hero-kicker mono">{projectName}</p>
+    <span class="venue-badge mono">{paperVenue}</span>
+  </div>
   <h1>{title}</h1>
   <div class="authors" role="group" aria-label="Authors">
     {authorRows.map(row => <ul class="author-row">
@@ -44,14 +47,22 @@ const resources: { label: string; href?: string; planned: boolean; title?: strin
     ))}
   </ul>
   <div class="resource-links" aria-label="Project resources">
-    {resources.map(({ label, href, planned, title: linkTitle }) => (
+    {resources.map(({ label, href, planned, title: linkTitle, icon }) => (
       href ? (
         <a class="resource-button is-live" href={href} target="_blank" rel="noopener noreferrer" title={linkTitle}>
-          <svg class="resource-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M4 2.25h5.5L13 5.75v8H4v-11.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
-            <path d="M9.25 2.5v3.5h3.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
-            <path d="M6.25 8.5h4.5M6.25 11h3.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
-          </svg>
+          {icon === "data" ? (
+            <svg class="resource-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <ellipse cx="8" cy="3.75" rx="5" ry="1.85" stroke="currentColor" stroke-width="1.3" />
+              <path d="M3 3.75v4.25c0 1.02 2.24 1.85 5 1.85s5-.83 5-1.85V3.75" stroke="currentColor" stroke-width="1.3" />
+              <path d="M3 8v4.25c0 1.02 2.24 1.85 5 1.85s5-.83 5-1.85V8" stroke="currentColor" stroke-width="1.3" />
+            </svg>
+          ) : (
+            <svg class="resource-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 2.25h5.5L13 5.75v8H4v-11.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              <path d="M9.25 2.5v3.5h3.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              <path d="M6.25 8.5h4.5M6.25 11h3.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+            </svg>
+          )}
           <span>{label}</span>
           <span class="resource-arrow" aria-hidden="true">↗</span>
         </a>
@@ -66,6 +77,6 @@ const resources: { label: string; href?: string; planned: boolean; title?: strin
   </div>
   <p class="release-timeline mono">
     <span class="timeline-dot is-pending" aria-hidden="true"></span>
-    <span><strong>By late Dec 2026</strong> · Code &amp; dataset release</span>
+    <span><strong>By late Dec 2026</strong> · Code release</span>
   </p>
 </header>
